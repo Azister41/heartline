@@ -226,7 +226,7 @@ button.hs:focus-visible{outline:3px solid #fff}
 
 /* === GANTI PAKAIAN 👕 === */
 #outfitb{font:inherit;font-weight:700;cursor:pointer;height:32px;min-width:36px;padding:0 8px;border-radius:12px;border:2px solid #8f99bf;background:#1b2147;color:#fff;font-size:17px}
-#outfitb:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#outfitb:focus-visible{outline:3px solid #fff;outline-offset:2px} .coinIcon{width:18px;height:18px;vertical-align:-3px;object-fit:contain;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))} .bajuIcon{width:22px;height:22px;vertical-align:middle;object-fit:contain;display:block} #outfitb:has(.bajuIcon){padding:2px 6px;display:flex;align-items:center;justify-content:center} #hudCo{display:flex;align-items:center;gap:5px}
 @media (min-aspect-ratio:6/5){#outfitb{height:calc(var(--u)*3.4);min-width:calc(var(--u)*4.2);font-size:calc(var(--u)*1.7)}}
 #oLab[hidden]{display:none!important}
 #oToast{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:3;padding:8px 16px;border-radius:999px;background:rgba(13,19,48,.92);border:1.5px solid #b8893a;color:#fff1c4;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s}
@@ -318,13 +318,13 @@ button.hs:focus-visible{outline:3px solid #fff}
   <button type="button" class="mBtn" id="mMusic">🎵 Musik: Nyala</button>
 </nav></div>
 <div id="about"><div class="panel"><h2 id="aTitle"></h2>
-  <div style="text-align:center"><span class="badge">MASIH PERKEMBANGAN • v0.4</span></div>
+  <div style="text-align:center"><span class="badge">MASIH PERKEMBANGAN • v0.9</span></div>
   <p>Visual novel ngobrol bebas: pilih satu dari enam karakter, lalu bicara langsung dengannya. Ekspresi karakter ikut berubah sesuai emosinya.</p>
-  <div class="infoSec"><h3>🎮 Cara main</h3><ul><li>Pilih karakter di <b>Pilih Jalur</b>, lalu pencet <b>Mulai cerita</b>.</li><li>Ngobrol bebas. Tiap obrolan dapat koin dan poin kedekatan.</li><li>Naik level akan membuka <b>Event Spesial</b> sekali saja. Contoh sudah aktif untuk Kirana.</li><li>Tombol <b>INGATAN</b> di dalam chat untuk lihat apa yang diingat karakter.</li></ul></div>
-  <div class="infoSec"><h3>🤖 Cara pakai AI (biar nyambung, bukan acak)</h3><ul><li><b>Demo:</b> tanpa AI, balasan acak. Cuma buat coba tampilan.</li><li><b>Tanpa key:</b> pilih <b>Pollinations</b>, langsung jalan.</li><li><b>Gratis:</b> pilih <b>Groq</b> atau <b>Gemini</b>, daftar gratis lalu tempel key-nya di Pengaturan (⚙).</li><li>Key hanya tersimpan di browser ini dan dikirim langsung ke penyedia pilihanmu.</li></ul></div>
-  <div class="infoSec"><h3>🎵 Tentang musik</h3><p>Lagu per karakter diputar otomatis pas masuk chat. Lagu menu diputar pas di menu utama. Tombol 🎵 di chat atau di menu buat matiin / nyalain. <b>Baru di v0.4:</b> Lagu ikut keunduh pas pencet Unduh Data, disimpen di IndexedDB kayak gambar, jadi bisa offline. Kalau file belum ada, game tetap jalan tanpa lagu.</p><p><b>Cara pasang lagu:</b> 1) Taruh file mp3 di folder yang sama, 2) Atau tempel link lagu di Pengaturan &gt; Musik.</p></div><div class="infoSec"><h3>✅ Yang sudah jadi</h3><ul><li>6 karakter, masing-masing 10 ekspresi.</li><li>Koin, bonus harian, level Kenalan sampai Spesial.</li><li>Lemari Kirana, keyboard game, LOG obrolan.</li><li><b>Baru di v0.2:</b> Event contoh Kirana, ingatan per karakter yang tersimpan, dan menu info ini.</li></ul></div>
-  <div class="infoSec"><h3>🛠️ Yang lagi dikerjain</h3><ul><li>Event untuk Nadia, Sera, Ayu, Mira, Laras (copy pola Kirana).</li><li>Outfit untuk 5 karakter lain.</li><li>Ending per karakter di level Spesial.</li><li>Galeri ekspresi dan toko hadiah.</li></ul><p>Jadi kalau ada yang belum ada, itu memang belum dibikin, bukan error.</p></div>
-  <div class="infoSec"><h3>🧠 Tentang ingatan</h3><p>Karakter ingat nama, hal yang kamu suka, dan topik terakhir. Ingatan tersimpan di browser ini saja. Kalau ganti browser atau hapus data browser, ingatan ikut hilang. Bisa dihapus per karakter dari tombol INGATAN.</p></div>
+  <div class="infoSec"><h3>Cara main</h3><ul><li>Pilih karakter di <b>Pilih Jalur</b>, lalu pencet <b>Mulai cerita</b>.</li><li>Ngobrol bebas. Tiap obrolan dapat koin dan poin kedekatan.</li><li>Naik level akan membuka <b>Event Spesial</b> sekali saja. Contoh sudah aktif untuk Kirana.</li><li>Tombol <b>INGATAN</b> di dalam chat untuk lihat apa yang diingat karakter.</li></ul></div>
+  <div class="infoSec"><h3>Cara pakai AI (biar nyambung, bukan acak)</h3><ul><li><b>Demo:</b> tanpa AI, balasan acak. Cuma buat coba tampilan.</li><li><b>Tanpa key:</b> pilih <b>Pollinations</b>, langsung jalan.</li><li><b>Gratis:</b> pilih <b>Groq</b> atau <b>Gemini</b>, daftar gratis lalu tempel key-nya di Pengaturan.</li><li>Key hanya tersimpan di browser ini dan dikirim langsung ke penyedia pilihanmu.</li></ul></div>
+  <div class="infoSec"><h3>Tentang musik</h3><p>Lagu per karakter diputar otomatis pas masuk chat. Lagu menu diputar pas di menu utama. Tombol Musik di chat atau di menu buat matiin / nyalain. <b>Baru di v0.4:</b> Lagu ikut keunduh pas pencet Unduh Data, disimpen di IndexedDB kayak gambar, jadi bisa offline. Kalau file belum ada, game tetap jalan tanpa lagu.</p><p><b>Cara pasang lagu:</b> 1) Taruh file mp3 di folder yang sama, 2) Atau tempel link lagu di Pengaturan &gt; Musik.</p></div><div class="infoSec"><h3>Icon baru</h3><p><b>Baru di v0.6:</b> Icon koin sama icon baju udah diganti pake gambar barumu. Icon koin di pojok kanan atas, icon baju di bawah deket kolom ketik.</p></div><div class="infoSec"><h3>Yang sudah jadi</h3><ul><li>6 karakter, masing-masing 10 ekspresi.</li><li>Koin, bonus harian, level Kenalan sampai Spesial.</li><li>Lemari Kirana, keyboard game, LOG obrolan.</li><li><b>Baru di v0.2:</b> Event contoh Kirana, ingatan per karakter yang tersimpan, dan menu info ini.</li></ul></div>
+  <div class="infoSec"><h3>Yang lagi dikerjain</h3><ul><li>Event untuk Nadia, Sera, Ayu, Mira, Laras (copy pola Kirana).</li><li>Outfit untuk 5 karakter lain.</li><li>Ending per karakter di level Spesial.</li><li>Galeri ekspresi dan toko hadiah.</li></ul><p>Jadi kalau ada yang belum ada, itu memang belum dibikin, bukan error.</p></div>
+  <div class="infoSec"><h3>Tentang ingatan</h3><p>Karakter ingat nama, hal yang kamu suka, dan topik terakhir. Ingatan tersimpan di browser ini saja. Kalau ganti browser atau hapus data browser, ingatan ikut hilang. Bisa dihapus per karakter dari tombol INGATAN.</p></div>
   <p id="aStat"></p>
   <p id="aStatMusic" style="font-size:12px!important;color:#8fe8a8!important"></p>
   <button type="button" class="mBtn" id="aDl" style="font-size:18px;width:100%;margin-bottom:10px">Unduh / perbarui data game</button>
@@ -342,13 +342,13 @@ button.hs:focus-visible{outline:3px solid #fff}
 <div id="chat">
   <div id="stage"><div id="bg"></div>
   <img id="sprite" alt="Karakter">
-  <div id="hud"><div id="hudAf"><span id="hAfT"></span><i id="hAfB"><b></b></i></div><div id="hudCo">🪙 <span id="hCo">0</span><span id="hGain"></span></div></div>
+  <div id="hud"><div id="hudAf"><span id="hAfT"></span><i id="hAfB"><b></b></i></div><div id="hudCo"><img class="coinIcon" src="https://i.postimg.cc/8PZTFjVf/1796296309134.png" alt="koin" onerror="this.outerHTML='🪙'"> <span id="hCo">0</span><span id="hGain"></span></div></div>
   <div id="box"><i class="co c1"></i><i class="co c2"></i><i class="co c3"></i><i class="co c4"></i>
     <div id="cname"><span id="cn"></span></div>
     <div id="tools"><button id="logb">LOG</button><button id="memb">INGATAN</button><button id="musicBtn" title="Musik on/off">🎵</button><button id="gear" aria-label="Pengaturan">⚙</button></div>
     <div id="you"></div>
     <div id="text" aria-live="polite"></div><i id="next" aria-hidden="true">▼</i>
-    <div id="row"><button id="kbToggle" type="button" title="Keyboard game">⌨</button><button id="helpb" type="button" title="Bantu aku" aria-label="Bantu aku">🛠</button><button id="outfitb" type="button" title="Ganti pakaian" aria-label="Ganti pakaian" hidden>👕</button><input id="inp" placeholder="Ketik pesanmu… (tap ⌨)" autocomplete="off" readonly inputmode="none"><button id="send">Kirim</button></div>
+    <div id="row"><button id="kbToggle" type="button" title="Keyboard game">⌨</button><button id="helpb" type="button" title="Bantu aku" aria-label="Bantu aku">🛠</button><button id="outfitb" type="button" title="Ganti pakaian" aria-label="Ganti pakaian" hidden><img class="bajuIcon" src="https://i.postimg.cc/ZKwJ9Chd/1796296281409.png" alt="Ganti pakaian" onerror="this.outerHTML='👕'"></button><input id="inp" placeholder="Ketik pesanmu… (tap ⌨)" autocomplete="off" readonly inputmode="none"><button id="send">Kirim</button></div>
       
   </div>
 <div id="kb">
@@ -387,7 +387,7 @@ button.hs:focus-visible{outline:3px solid #fff}
     <p class="musHint">Unduh Semua Lagu = simpen 8 lagu ke penyimpanan browser (IndexedDB), biar bisa offline kayak gambar. Totalnya tergantung ukuran mp3 kamu, biasanya 15-30 MB. Kalau ganti link lagu, unduh ulang lagi.</p>
     <p class="musHint" id="musStatus"></p>
     </div>
-    <div class="acts"><button type="button" id="swap">Ganti karakter</button><button type="button" id="reset">Ulang obrolan</button><button type="submit">Simpan</button></div>
+     <div class="acts"><button type="button" id="swap">Ganti karakter</button><button type="button" id="reset">Ulang obrolan</button><button type="submit">Simpan</button></div>
   </form></div>
   <div id="lem"><div class="panel"><h3 id="lemT">Lemari</h3><p class="hint" id="lemInfo"></p><div id="lemList"></div><div class="acts"><button type="button" id="lemX">Tutup</button></div></div></div>
   <div id="hlp"><div class="panel">
@@ -1071,6 +1071,7 @@ try{
   window.VN_MUSIC_UPDATE_STAT();
 }catch(e){}
 
+
 const MAX_HIST=24; // jumlah pesan terakhir yang dikirim ke AI (12 bolak-balik)
 function trimHist(){const m=hist.slice(-MAX_HIST);while(m.length&&m[0].role!=="user")m.shift();return m}
 async function ask(){
@@ -1509,7 +1510,7 @@ $("gear").addEventListener("click",sync);
 // ---- bonus harian ----
 window.VN_DAILY=()=>{const g=load();if(g.lastDaily===hari())return;
   const st=g.lastDaily===kemarin()?g.streak+1:1,amt=bonusFor(st);
-  $("dailyT").innerHTML="<b>+"+amt+" 🪙</b><br>"+(st>1?"Hari ke-"+st+" berturut-turut!":"Selamat datang kembali!")+"<br><small>Ngobrol dengan karakter untuk dapat koin dan menambah kedekatan.</small>";
+  $("dailyT").innerHTML="<b>+"+amt+" <img class=\"coinIcon\" src=\"https://i.postimg.cc/8PZTFjVf/1796296309134.png\" alt=\"koin\" onerror=\"this.outerHTML=\'🪙\'\"></b><br>"+(st>1?"Hari ke-"+st+" berturut-turut!":"Selamat datang kembali!")+"<br><small>Ngobrol dengan karakter untuk dapat koin dan menambah kedekatan.</small>";
   $("dailyOk").onclick=()=>{const g2=load();if(g2.lastDaily!==hari()){g2.coins+=amt;g2.lastDaily=hari();g2.streak=st;save(g2)}$("daily").classList.remove("on");hud()};
   $("daily").classList.add("on")};
 sync();
