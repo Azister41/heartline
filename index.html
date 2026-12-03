@@ -267,24 +267,69 @@ button.hs:focus-visible{outline:3px solid #fff}
 #dailyT{font-size:16px;line-height:1.7;color:#fff;margin-bottom:14px}
 #dailyT b{font-size:28px;color:var(--gold)}
 #dailyT small{font-size:12px;color:var(--mist)}
+
+/* === TAMBAHAN v0.2: Event + Ingatan + Info (Menu I) === */
+#eventModal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(8,12,30,.9);z-index:60}
+#eventModal.on{display:flex}
+#eventModal .panel{width:min(400px,100%);text-align:center;background:var(--plate);border:2px solid var(--gold);border-radius:14px;padding:20px}
+#eventModal h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:28px;color:#fff1c4;margin-bottom:6px}
+#eventModal .hint{font-size:12px;color:var(--mist);margin-bottom:12px}
+#evTeks{font-size:16px;line-height:1.7;color:#fff;min-height:72px;margin-bottom:14px}
+#evPilihan{margin-top:6px}
+#evLanjut{font-size:16px;width:100%}
+#memv{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(8,12,30,.88);z-index:55}
+#memv.on{display:flex}
+#memv .panel{width:min(400px,100%);max-height:86dvh;overflow:auto;background:var(--plate);border:2px solid var(--gold);border-radius:14px;padding:18px}
+#memv h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;color:#fff1c4;margin-bottom:6px;text-align:center}
+#memv .hint{font-size:12px;line-height:1.6;color:var(--mist);text-align:center;margin-bottom:12px}
+.memRow{display:flex;gap:8px;justify-content:space-between;text-align:left;font-size:13px;line-height:1.5;color:#fff;padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.08)}
+.memRow b{color:#fff1c4;min-width:110px}
+.memRow span{flex:1;text-align:right;color:#e8ecff}
+#about .panel{max-height:86dvh;overflow:auto;text-align:left}
+#about .infoSec{margin:12px 0;padding:12px;background:rgba(255,255,255,.05);border:1px solid rgba(241,207,132,.25);border-radius:10px}
+#about .infoSec h3{font-size:15px;color:#fff1c4;margin-bottom:6px}
+#about .infoSec p,#about .infoSec li{font-size:13px!important;line-height:1.6!important;color:#dfe4ff!important;margin-bottom:6px!important}
+#about .infoSec ul{padding-left:18px}
+#about .badge{display:inline-block;padding:3px 12px;border:1.5px solid var(--gold);border-radius:999px;font-size:12px;font-weight:700;color:var(--gold);margin-bottom:10px}
+#memb{font:inherit;font-weight:700;cursor:pointer;padding:4px 10px;border-radius:999px;border:1.5px solid #8f99bf;background:#1b2147;color:#fff;font-size:11px}
+
+/* === TAMBAHAN v0.3: Musik === */
+#musicBtn{font:inherit;font-weight:700;cursor:pointer;padding:4px 10px;border-radius:999px;border:1.5px solid #8f99bf;background:#1b2147;color:#fff;font-size:11px}
+#musicBtn.off{opacity:.55}
+#mMusic{width:100%}
+.musSec{margin-top:14px;padding:12px;background:rgba(255,255,255,.05);border:1px solid rgba(241,207,132,.25);border-radius:10px}
+.musSec h3{font-size:14px;color:#fff1c4;margin-bottom:8px}
+.musSec label{font-size:12px;color:#dfe4ff;display:block;margin:8px 0 2px}
+.musSec input[type="text"]{width:100%;padding:8px;border-radius:8px;border:1.5px solid #8f99bf;background:#12183a;color:#fff;font-size:12px}
+.musSec input[type="range"]{width:100%}
+.musHint{font-size:11px;line-height:1.6;color:var(--mist);margin-top:8px}
+#musVolVal{color:#fff1c4;font-weight:700}
 </style>
 </head>
 <body>
 <i class="star s1"></i><i class="star s2"></i><i class="star s3"></i>
+<audio id="bgm" loop preload="auto"></audio>
 <div id="title" role="button" tabindex="0" aria-label="Layar judul, tekan untuk mulai"><div id="tTitle"></div><div id="tTap">Sentuh layar untuk mulai</div></div>
 <div id="menu"><div id="mTitle"></div><nav id="mList" aria-label="Menu utama">
   <button type="button" class="mBtn" id="mStart">Mulai</button>
   <button type="button" class="mBtn" id="mCont" hidden>Lanjutkan<small id="mContWho"></small></button>
   <button type="button" class="mBtn" id="mSet">Pengaturan</button>
   <button type="button" class="mBtn" id="mAbout">Tentang</button>
+  <button type="button" class="mBtn" id="mMusic">🎵 Musik: Nyala</button>
 </nav></div>
 <div id="about"><div class="panel"><h2 id="aTitle"></h2>
+  <div style="text-align:center"><span class="badge">MASIH PERKEMBANGAN • v0.3</span></div>
   <p>Visual novel ngobrol bebas: pilih satu dari enam karakter, lalu bicara langsung dengannya. Ekspresi karakter ikut berubah sesuai emosinya.</p>
-  <p>API key hanya disimpan di browser ini dan dikirim langsung ke penyedia AI pilihanmu.</p>
+  <div class="infoSec"><h3>🎮 Cara main</h3><ul><li>Pilih karakter di <b>Pilih Jalur</b>, lalu pencet <b>Mulai cerita</b>.</li><li>Ngobrol bebas. Tiap obrolan dapat koin dan poin kedekatan.</li><li>Naik level akan membuka <b>Event Spesial</b> sekali saja. Contoh sudah aktif untuk Kirana.</li><li>Tombol <b>INGATAN</b> di dalam chat untuk lihat apa yang diingat karakter.</li></ul></div>
+  <div class="infoSec"><h3>🤖 Cara pakai AI (biar nyambung, bukan acak)</h3><ul><li><b>Demo:</b> tanpa AI, balasan acak. Cuma buat coba tampilan.</li><li><b>Tanpa key:</b> pilih <b>Pollinations</b>, langsung jalan.</li><li><b>Gratis:</b> pilih <b>Groq</b> atau <b>Gemini</b>, daftar gratis lalu tempel key-nya di Pengaturan (⚙).</li><li>Key hanya tersimpan di browser ini dan dikirim langsung ke penyedia pilihanmu.</li></ul></div>
+  <div class="infoSec"><h3>🎵 Tentang musik</h3><p>Lagu per karakter diputar otomatis pas masuk chat. Lagu menu diputar pas di menu utama. Tombol 🎵 di chat atau di menu buat matiin / nyalain. Volume dan link lagu kesimpen di browser ini. Kalau file belum ada, game tetap jalan tanpa lagu.</p><p><b>Cara pasang lagu:</b> 1) Taruh file mp3 di folder yang sama, 2) Atau tempel link lagu di Pengaturan &gt; Musik.</p></div><div class="infoSec"><h3>✅ Yang sudah jadi</h3><ul><li>6 karakter, masing-masing 10 ekspresi.</li><li>Koin, bonus harian, level Kenalan sampai Spesial.</li><li>Lemari Kirana, keyboard game, LOG obrolan.</li><li><b>Baru di v0.2:</b> Event contoh Kirana, ingatan per karakter yang tersimpan, dan menu info ini.</li></ul></div>
+  <div class="infoSec"><h3>🛠️ Yang lagi dikerjain</h3><ul><li>Event untuk Nadia, Sera, Ayu, Mira, Laras (copy pola Kirana).</li><li>Outfit untuk 5 karakter lain.</li><li>Ending per karakter di level Spesial.</li><li>Galeri ekspresi dan toko hadiah.</li></ul><p>Jadi kalau ada yang belum ada, itu memang belum dibikin, bukan error.</p></div>
+  <div class="infoSec"><h3>🧠 Tentang ingatan</h3><p>Karakter ingat nama, hal yang kamu suka, dan topik terakhir. Ingatan tersimpan di browser ini saja. Kalau ganti browser atau hapus data browser, ingatan ikut hilang. Bisa dihapus per karakter dari tombol INGATAN.</p></div>
   <p id="aStat"></p>
   <button type="button" class="mBtn" id="aDl" style="font-size:18px;width:100%;margin-bottom:10px">Unduh / perbarui data game</button>
   <button type="button" class="mBtn" id="aClose" style="font-size:20px;width:100%">Tutup</button></div></div>
 <div id="daily"><div class="panel"><h2>Bonus harian!</h2><p id="dailyT"></p><button type="button" class="mBtn" id="dailyOk" style="font-size:20px;width:100%">Ambil</button></div></div>
+<div id="eventModal"><div class="panel"><h2 id="evJudul">Event</h2><p class="hint" id="evLevel"></p><p id="evTeks"></p><div id="evPilihan"></div><button type="button" class="mBtn" id="evLanjut">Lanjut</button></div></div>
 <div id="dl"><div class="panel"><h2>Mengunduh data game</h2><p id="dlTxt">…</p><div id="dlBar"><i id="dlFill"></i></div><p id="dlNote"></p><button type="button" class="mBtn" id="dlSkip" style="font-size:18px;width:100%">Lewati</button></div></div>
 <header>
   <button id="toMenu" type="button">‹ Menu</button>
@@ -299,7 +344,7 @@ button.hs:focus-visible{outline:3px solid #fff}
   <div id="hud"><div id="hudAf"><span id="hAfT"></span><i id="hAfB"><b></b></i></div><div id="hudCo">🪙 <span id="hCo">0</span><span id="hGain"></span></div></div>
   <div id="box"><i class="co c1"></i><i class="co c2"></i><i class="co c3"></i><i class="co c4"></i>
     <div id="cname"><span id="cn"></span></div>
-    <div id="tools"><button id="logb">LOG</button><button id="gear" aria-label="Pengaturan">⚙</button></div>
+    <div id="tools"><button id="logb">LOG</button><button id="memb">INGATAN</button><button id="musicBtn" title="Musik on/off">🎵</button><button id="gear" aria-label="Pengaturan">⚙</button></div>
     <div id="you"></div>
     <div id="text" aria-live="polite"></div><i id="next" aria-hidden="true">▼</i>
     <div id="row"><button id="kbToggle" type="button" title="Keyboard game">⌨</button><button id="helpb" type="button" title="Bantu aku" aria-label="Bantu aku">🛠</button><button id="outfitb" type="button" title="Ganti pakaian" aria-label="Ganti pakaian" hidden>👕</button><input id="inp" placeholder="Ketik pesanmu… (tap ⌨)" autocomplete="off" readonly inputmode="none"><button id="send">Kirim</button></div>
@@ -315,6 +360,7 @@ button.hs:focus-visible{outline:3px solid #fff}
       </div>
 </div>
   <div id="logv"><div class="panel"><h3>Riwayat obrolan</h3><div id="loglist"></div><button id="logx">Tutup</button></div></div>
+<div id="memv"><div class="panel"><h3>Ingatan Karakter</h3><p class="hint">Tersimpan di browser ini saja. Bilang aja contohnya: namaku Budi, aku suka kopi, hobiku baca buku.</p><div id="memlist"></div><div style="display:flex;flex-direction:column;gap:8px;margin-top:12px"><button type="button" class="mBtn" id="memEvent" style="font-size:15px;width:100%">Coba Event Contoh</button><button type="button" class="mBtn" id="memClear" style="font-size:15px;width:100%">Hapus Ingatan Karakter Ini</button><button type="button" class="mBtn" id="memx" style="font-size:15px;width:100%">Tutup</button></div></div></div>
   <div id="cfg"><form id="f">
     <label>Penyedia AI<select id="cProv"><option value="demo">Demo (tanpa AI, ekspresi acak)</option><option value="anthropic">Anthropic (Claude)</option><option value="openai">OpenAI (ChatGPT)</option><option value="groq">Groq - Gratis & Paling Cepat</option><option value="gemini">Gemini - Gratis Google</option><option value="openrouter">OpenRouter - Banyak Model Gratis</option><option value="deepseek">DeepSeek</option><option value="mistral">Mistral</option><option value="pollinations">Pollinations - Gratis Tanpa Key</option></select></label><p class="hint">Tips gratis: Groq paling cepat, Gemini jatah paling gede, Pollinations nggak perlu API key sama sekali.</p>
     <label>API key<input id="cKey" type="password" autocomplete="off"></label><p class="hint" id="keyst">Key belum tersimpan.</p><div style="display:flex;gap:8px"><button type="button" id="backupKey" style="flex:1">Backup Key (download)</button><button type="button" id="restoreKey" style="flex:1">Restore Key</button><input type="file" id="restoreFile" accept=".txt,.json" style="display:none"></div>
@@ -323,6 +369,21 @@ button.hs:focus-visible{outline:3px solid #fff}
     <label>URL endpoint (khusus OpenAI)<input id="cUrl" placeholder="https://api.openai.com/v1/chat/completions"></label>
     <p class="hint">API key hanya disimpan di browser ini dan dikirim langsung ke penyedia pilihanmu.</p>
     <p class="hint" id="bgst"></p><p class="hint" id="spst"></p><label>Upload Semua Ekspresi (Otomatis)</label><p class="hint" id="exprHint">Upload 1 gambar per ekspresi untuk karakter yang lagi dipilih. Nanti kalau AI bales [marah] -> gambar marah yang muncul otomatis, [senang] -> gambar senang, begitu seterusnya.</p><p class="hint" id="exprStatus"></p><div id="exprGrid"></div><button type="button" id="clearExpr" style="margin-top:6px">Hapus Semua Upload → Kembali ke Bawaan Tertanam</button><label style="margin-top:10px">Uji ekspresi (pratinjau gambar PNG)</label><div id="chips"></div>
+    <div class="musSec"><h3>🎵 Musik</h3>
+    <label><input type="checkbox" id="musOn" checked> Musik nyala</label>
+    <label>Volume <span id="musVolVal">70%</span><input type="range" id="musVol" min="0" max="100" value="70"></label>
+    <p class="musHint">Isi link lagu kalau lagumu online (misal link mp3). Kalau kosong, game pakai file lokal: <b>music/menu.mp3, music/kirana.mp3, dst.</b> Jadi cukup taruh file mp3 di folder <b>music/</b> sebelah file HTML ini dengan nama itu, langsung jalan.</p>
+    <label>Menu utama<input type="text" id="mus-menu" placeholder="music/menu.mp3 atau https://.../menu.mp3"></label>
+    <label>Kirana<input type="text" id="mus-kirana" placeholder="music/kirana.mp3 atau link"></label>
+    <label>Nadia<input type="text" id="mus-nadia" placeholder="music/nadia.mp3 atau link"></label>
+    <label>Sera<input type="text" id="mus-sera" placeholder="music/sera.mp3 atau link"></label>
+    <label>Ayu<input type="text" id="mus-ayu" placeholder="music/ayu.mp3 atau link"></label>
+    <label>Mira<input type="text" id="mus-mira" placeholder="music/mira.mp3 atau link"></label>
+    <label>Laras<input type="text" id="mus-laras" placeholder="music/laras.mp3 atau link"></label>
+    <label>Event spesial<input type="text" id="mus-event" placeholder="music/event.mp3 atau link"></label>
+    <div style="display:flex;gap:8px;margin-top:10px"><button type="button" id="musTestMenu" style="flex:1">Tes Lagu Menu</button><button type="button" id="musTestChar" style="flex:1">Tes Lagu Karakter Ini</button></div>
+    <p class="musHint" id="musStatus"></p>
+    </div>
     <div class="acts"><button type="button" id="swap">Ganti karakter</button><button type="button" id="reset">Ulang obrolan</button><button type="submit">Simpan</button></div>
   </form></div>
   <div id="lem"><div class="panel"><h3 id="lemT">Lemari</h3><p class="hint" id="lemInfo"></p><div id="lemList"></div><div class="acts"><button type="button" id="lemX">Tutup</button></div></div></div>
@@ -562,13 +623,269 @@ function say(t,e,nolog){e=(EMO.includes(e)||e==="kerja")?e:"normal";setImg(e);fu
   // karakter diem aja, jangan loncat pas ngomong
   typing=setInterval(()=>{el.textContent=full.slice(0,++i);if(i>=full.length){clearInterval(typing);if(!nolog)$("next").style.display="block"}},28)}
 $("text").onclick=()=>{clearInterval(typing);$("text").textContent=full;if(full!=="…")$("next").style.display="block"};
-function openChat(c){cur=c;hist=[];logs=[];busy=false;delete $("sprite").dataset.curE;buildExprUpload();try{localStorage.setItem("vn-char",c.id)}catch(e){}
-  document.body.classList.add("chatting");$("cn").textContent=c.name;loadBg(c);$("you").textContent="";say(c.hi,"normal")}
+function openChat(c){cur=c;hist=[];logs=[];busy=false;try{const _h=JSON.parse(localStorage.getItem("vn-hist-"+c.id)||"[]");if(Array.isArray(_h)&&_h.length){hist=_h.slice(-30);logs=[];for(let _i=0;_i<hist.length;_i++){const _mm2=hist[_i];const _t2=String(_mm2.content||"").replace(/^\s*\[\w+\]\s*/,"");let _e2="";const _m2=String(_mm2.content||"").match(/^\s*\[(\w+)\]/);if(_m2)_e2=_m2[1];logs.push({me:_mm2.role==="user"?1:0,t:_t2,emo:_e2});}}}catch(e){}try{const _m3=JSON.parse(localStorage.getItem("vn-mem-"+c.id)||"{}");window.VN_MEM_CUR=(_m3&&typeof _m3==="object")?_m3:{};}catch(e){window.VN_MEM_CUR={};}delete $("sprite").dataset.curE;buildExprUpload();try{localStorage.setItem("vn-char",c.id)}catch(e){}
+  document.body.classList.add("chatting");$("cn").textContent=c.name;loadBg(c);$("you").textContent="";say(c.hi,"normal");if(window.VN_MUSIC_PLAY)window.VN_MUSIC_PLAY(c.id)}
+
+// ===== TAMBAHAN v0.2: EVENT + INGATAN - CONTOH KIRANA, COPY POLA INI UNTUK KARAKTER LAIN =====
+// CARA COPY KE KARAKTER LAIN:
+// 1. Duplikat blok kirana di bawah, ganti jadi nadia / sera / ayu / mira / laras.
+// 2. Ganti judul, teks, dan pilihan sesuai kepribadian karakter itu.
+// 3. Tidak perlu ubah fungsi lain, event akan jalan otomatis saat naik level.
+// Kunci = index level: 0=Kenalan, 1=Teman, 2=Akrab, 3=Dekat, 4=Spesial. Event muncul 1x saja.
+const VN_LEVELS=[0,30,90,180,300];
+const VN_LEVEL_NAMES=["Kenalan","Teman","Akrab","Dekat","Spesial"];
+const VN_EVENTS={
+  kirana:{
+    1:{
+      judul:"Catatan yang Tertukar",
+      emo:"malu",
+      teks:[
+        "Eh... tunggu. Ini catatanmu, kan? Tadi aku nggak sengaja bawa pulang.",
+        "Maaf ya, aku beneran nggak sengaja. Tapi... karena udah kebawa, boleh nggak aku baca dikit aja?",
+        "Hehe, tulisanmu rapi juga. Oke, besok aku balikin, janji."
+      ],
+      hadiah:20,
+      pilihan:[
+        {label:"Boleh, baca aja",af:3,balas:"Beneran boleh? ... Makasih ya. Kamu baik banget sih."},
+        {label:"Balikin besok ya",af:1,balas:"Iya iya, besok aku balikin. Tenang aja, nggak bakal hilang."}
+      ]
+    },
+    2:{
+      judul:"Belajar Bareng",
+      emo:"senang",
+      teks:[
+        "Eh, kamu sibuk nggak sore ini? Aku lagi stuck di satu soal.",
+        "Kalau kamu temenin, kayaknya aku jadi lebih semangat. Boleh ya?",
+        "Janji, nggak lama kok. Habis itu aku yang traktir teh."
+      ],
+      hadiah:30,
+      pilihan:[
+        {label:"Ayo, aku temenin",af:3,balas:"Yay! Makasih ya. Duduk sini, aku udah siapin catatannya."},
+        {label:"Nanti ya, aku masih sibuk",af:1,balas:"Oke, nggak apa-apa. Nanti kalau udah luang, kabarin aku ya."}
+      ]
+    }
+  }
+};
+window.VN_MEM_CUR={};
+window.VN_MEM_NOTE=()=>{
+  const m=window.VN_MEM_CUR||{};
+  if(!m||(!m.nama&&!(m.fakta&&m.fakta.length)&&!m.topikTerakhir))return"";
+  let s=" Ingatan tentang pemain (jangan bilang kamu lupa ini):";
+  if(m.nama)s+=" Nama pemain: "+m.nama+".";
+  if(m.fakta&&m.fakta.length)s+=" Yang pemain ceritakan: "+m.fakta.join("; ")+".";
+  if(m.topikTerakhir)s+=" Obrolan terakhir soal: "+m.topikTerakhir+".";
+  if(m.jumlahChat)s+=" Sudah ngobrol "+m.jumlahChat+" kali.";
+  return s;
+};
+window.VN_AFTER_CHAT=(userText,aiText)=>{
+  if(!cur)return;
+  try{localStorage.setItem("vn-hist-"+cur.id,JSON.stringify(hist.slice(-30)));}catch(e){}
+  try{localStorage.setItem("vn-log-"+cur.id,JSON.stringify(logs.slice(-60)));}catch(e){}
+  let m=window.VN_MEM_CUR||{}; if(!m||typeof m!=="object")m={};
+  m.jumlahChat=(m.jumlahChat||0)+1;
+  m.topikTerakhir=String(userText||"").slice(0,120);
+  try{m.terakhir=new Date().toISOString().slice(0,10);}catch(e){}
+  const t=String(userText||"").toLowerCase();
+  const nm=t.match(/(?:namaku|nama ku|panggil aku|panggil gue|panggil saya)\s+([a-zA-Z]{2,20})/);
+  if(nm)m.nama=nm[1].charAt(0).toUpperCase()+nm[1].slice(1);
+  const suka=t.match(/aku suka\s+([^.,!?\n]{2,60})/);
+  if(suka){m.fakta=m.fakta||[];const f="Suka "+suka[1].trim();if(!m.fakta.includes(f))m.fakta.push(f);m.fakta=m.fakta.slice(-5);}
+  const tidakSuka=t.match(/aku (?:nggak|tidak|ga) suka\s+([^.,!?\n]{2,60})/);
+  if(tidakSuka){m.fakta=m.fakta||[];const f="Tidak suka "+tidakSuka[1].trim();if(!m.fakta.includes(f))m.fakta.push(f);m.fakta=m.fakta.slice(-5);}
+  const hobi=t.match(/(?:hobiku|hobi aku|hobi gue)\s+([^.,!?\n]{2,60})/);
+  if(hobi){m.fakta=m.fakta||[];const f="Hobi: "+hobi[1].trim();if(!m.fakta.includes(f))m.fakta.push(f);m.fakta=m.fakta.slice(-5);}
+  window.VN_MEM_CUR=m;
+  try{localStorage.setItem("vn-mem-"+cur.id,JSON.stringify(m));}catch(e){}
+};
+window.VN_CHECK_EVENT=()=>{
+  if(!cur)return;
+  let g={}; try{g=JSON.parse(localStorage.getItem("vn-game")||"{}");}catch(e){}
+  const p=((g.aff||{})[cur.id]||0);
+  let lv=0; VN_LEVELS.forEach((t,i)=>{if(p>=t)lv=i;});
+  const ev=(VN_EVENTS[cur.id]||{})[lv]; if(!ev)return;
+  let shown={}; try{shown=JSON.parse(localStorage.getItem("vn-events")||"{}");}catch(e){}
+  if(shown[cur.id+"-"+lv])return;
+  const modal=document.getElementById("eventModal");
+  if(modal&&modal.classList.contains("on"))return;
+  window.VN_SHOW_EVENT(cur.id,lv);
+};
+window.VN_SHOW_EVENT=(charId,lv)=>{
+  const ev=(VN_EVENTS[charId]||{})[lv]; if(!ev)return;
+  const modal=document.getElementById("eventModal"); if(!modal)return;
+  window.VN_EVENT_STATE={charId:charId,lv:lv,step:0,ev:ev};
+  document.getElementById("evJudul").textContent="Event: "+ev.judul;
+  document.getElementById("evLevel").textContent="Terbuka di level "+VN_LEVEL_NAMES[lv]+" • Hadiah "+(ev.hadiah||0)+" 🪙";
+  document.getElementById("evPilihan").innerHTML="";
+  document.getElementById("evTeks").textContent=ev.teks[0]||"";
+  const lanjut=document.getElementById("evLanjut");
+  lanjut.textContent=ev.teks.length>1?"Lanjut":"Lihat Pilihan";
+  lanjut.style.display="block";
+  modal.classList.add("on");
+  try{if(typeof setImg==="function")setImg(ev.emo||"senang");}catch(e){}
+  if(window.VN_MUSIC_PLAY)window.VN_MUSIC_PLAY("event");
+};
+window.VN_PILIH_EVENT=(idx)=>{
+  const st=window.VN_EVENT_STATE; if(!st)return;
+  const pil=st.ev.pilihan[idx]; if(!pil)return;
+  try{
+    let g=JSON.parse(localStorage.getItem("vn-game")||"{}"); g.aff=g.aff||{}; g.coins=+g.coins||0;
+    g.aff[st.charId]=(g.aff[st.charId]||0)+(pil.af||0);
+    g.coins+=(st.ev.hadiah||0);
+    localStorage.setItem("vn-game",JSON.stringify(g));
+  }catch(e){}
+  try{let shown=JSON.parse(localStorage.getItem("vn-events")||"{}"); shown[st.charId+"-"+st.lv]=1; localStorage.setItem("vn-events",JSON.stringify(shown));}catch(e){}
+  document.getElementById("evTeks").textContent=pil.balas||"";
+  document.getElementById("evPilihan").innerHTML="";
+  const tutup=document.createElement("button"); tutup.type="button"; tutup.className="mBtn"; tutup.style.cssText="font-size:16px;width:100%"; tutup.textContent="Lanjut ngobrol";
+  tutup.onclick=()=>window.VN_TUTUP_EVENT(pil.balas);
+  document.getElementById("evPilihan").appendChild(tutup);
+  try{let g=JSON.parse(localStorage.getItem("vn-game")||"{}");const el=document.getElementById("hCo");if(el)el.textContent=g.coins||0;}catch(e){}
+};
+window.VN_TUTUP_EVENT=(balas)=>{
+  const st=window.VN_EVENT_STATE;
+  const modal=document.getElementById("eventModal"); if(modal)modal.classList.remove("on");
+  if(window.VN_MUSIC_PLAY&&cur)window.VN_MUSIC_PLAY(cur.id);if(balas&&cur&&st&&st.charId===cur.id){try{say(balas,st.ev.emo||"senang");}catch(e){}}
+  window.VN_EVENT_STATE=null;
+};
+window.VN_SHOW_MEM=()=>{
+  if(!cur)return;
+  const m=window.VN_MEM_CUR||{};
+  const list=document.getElementById("memlist"); list.textContent="";
+  const add=(label,val)=>{const d=document.createElement("div");d.className="memRow";const b=document.createElement("b");b.textContent=label;const s=document.createElement("span");s.textContent=val;d.append(b,s);list.appendChild(d);};
+  add("Karakter",cur.name);
+  add("Nama kamu",m.nama||"(belum tahu, bilang aja 'namaku ...')");
+  add("Sudah ngobrol",(m.jumlahChat||0)+" kali");
+  add("Terakhir ngobrol",m.terakhir||"-");
+  add("Topik terakhir",m.topikTerakhir||"-");
+  (m.fakta||[]).forEach((f,i)=>add("Ingatan "+(i+1),f));
+  if(!(m.fakta||[]).length)add("Ingatan","Belum ada. Coba bilang 'aku suka kopi'.");
+  document.getElementById("memv").classList.add("on");
+};
+try{
+  const _lanjut=document.getElementById("evLanjut");
+  if(_lanjut)_lanjut.onclick=()=>{
+    const st=window.VN_EVENT_STATE; if(!st)return;
+    st.step++;
+    if(st.step<st.ev.teks.length){
+      document.getElementById("evTeks").textContent=st.ev.teks[st.step];
+      if(st.step===st.ev.teks.length-1)document.getElementById("evLanjut").textContent="Lihat Pilihan";
+    }else{
+      document.getElementById("evLanjut").style.display="none";
+      const box=document.getElementById("evPilihan"); box.innerHTML="";
+      (st.ev.pilihan||[]).forEach((pilihan,idx)=>{
+        const b=document.createElement("button"); b.type="button"; b.className="mBtn"; b.style.cssText="font-size:15px;width:100%;margin-bottom:8px"; b.textContent=pilihan.label;
+        b.onclick=()=>window.VN_PILIH_EVENT(idx);
+        box.appendChild(b);
+      });
+      if(!(st.ev.pilihan||[]).length){
+        const b=document.createElement("button"); b.type="button"; b.className="mBtn"; b.textContent="Tutup"; b.onclick=()=>window.VN_TUTUP_EVENT();
+        box.appendChild(b);
+      }
+    }
+  };
+  const _memb=document.getElementById("memb"); if(_memb)_memb.onclick=()=>window.VN_SHOW_MEM();
+  const _memx=document.getElementById("memx"); if(_memx)_memx.onclick=()=>document.getElementById("memv").classList.remove("on");
+  const _memClear=document.getElementById("memClear"); if(_memClear)_memClear.onclick=()=>{
+    if(!cur)return; if(!confirm("Hapus ingatan "+cur.name.split(" ")[0]+"? Riwayat chat juga ikut kehapus."))return;
+    try{localStorage.removeItem("vn-mem-"+cur.id);localStorage.removeItem("vn-hist-"+cur.id);localStorage.removeItem("vn-log-"+cur.id);}catch(e){}
+    window.VN_MEM_CUR={}; hist=[]; logs=[];
+    window.VN_SHOW_MEM();
+  };
+  const _memEvent=document.getElementById("memEvent"); if(_memEvent)_memEvent.onclick=()=>{
+    if(!cur)return;
+    document.getElementById("memv").classList.remove("on");
+    if(VN_EVENTS[cur.id]&&VN_EVENTS[cur.id][1]){window.VN_SHOW_EVENT(cur.id,1);}
+    else{alert("Event contoh baru ada untuk Kirana di level Teman. Karakter lain tinggal copy pola Kirana.");}
+  };
+}catch(e){}
+
+
+// ===== TAMBAHAN v0.3: MUSIK - LAGU PER KARAKTER + MENU + EVENT =====
+// CARA PASANG LAGU (pilih salah satu, nggak perlu ngoding lagi setelah ini):
+// A) FILE LOKAL (paling gampang buat dimainin offline):
+//    Bikin folder "music" di sebelah file HTML ini, isi file:
+//    music/menu.mp3, music/kirana.mp3, music/nadia.mp3, music/sera.mp3,
+//    music/ayu.mp3, music/mira.mp3, music/laras.mp3, music/event.mp3
+//    Nama harus persis sama, huruf kecil semua. Format mp3 paling aman.
+// B) LINK ONLINE:
+//    Buka Pengaturan (tombol gear) > Musik, tempel link mp3 per lagu, pencet Simpan.
+//    Link akan nyimpen di browser ini dan ngalahin file lokal.
+// Kalau file/link belum ada, game tetap jalan tanpa lagu, nggak error.
+const VN_MUSIC_DEFAULT={menu:"music/menu.mp3",kirana:"music/kirana.mp3",nadia:"music/nadia.mp3",sera:"music/sera.mp3",ayu:"music/ayu.mp3",mira:"music/mira.mp3",laras:"music/laras.mp3",event:"music/event.mp3"};
+const VN_MUSIC_KEYS=["menu","kirana","nadia","sera","ayu","mira","laras","event"];
+window.VN_MUSIC_STATE={on:true,vol:0.7,urls:{}};
+try{const _ms=JSON.parse(localStorage.getItem("vn-music")||"{}");if(_ms&&typeof _ms==="object"){if(typeof _ms.on==="boolean")window.VN_MUSIC_STATE.on=_ms.on;if(typeof _ms.vol==="number")window.VN_MUSIC_STATE.vol=Math.max(0,Math.min(1,_ms.vol));if(_ms.urls&&typeof _ms.urls==="object")window.VN_MUSIC_STATE.urls=_ms.urls;}}catch(e){}
+window.VN_MUSIC_SAVE=()=>{try{localStorage.setItem("vn-music",JSON.stringify(window.VN_MUSIC_STATE));}catch(e){}};
+window.VN_MUSIC_URL=(key)=>{const u=(window.VN_MUSIC_STATE.urls||{})[key];if(u&&String(u).trim())return String(u).trim();return VN_MUSIC_DEFAULT[key]||"";};
+window.VN_MUSIC_PLAY=(key)=>{
+  const audio=document.getElementById("bgm"); if(!audio)return;
+  if(!window.VN_MUSIC_STATE.on){try{audio.pause();}catch(e){} return;}
+  const url=window.VN_MUSIC_URL(key); if(!url)return;
+  // Kalau lagu yang sama lagi jalan, jangan restart
+  if(audio.dataset.curKey===key&&!audio.paused&&audio.src&&audio.src.indexOf(url)!==-1)return;
+  // Kalau user belum pernah pencet apa-apa, browser bisa nge-block autoplay. Nanti ke-play pas klik berikutnya.
+  try{
+    audio.volume=window.VN_MUSIC_STATE.vol||0.7;
+    if(audio.dataset.curKey!==key||!audio.src||audio.src.indexOf(url)===-1){audio.src=url;audio.dataset.curKey=key;}
+    const p=audio.play(); if(p&&p.catch)p.catch(()=>{});
+  }catch(e){}
+  window.VN_MUSIC_UPDATE_BTNS();
+};
+window.VN_MUSIC_STOP=()=>{const a=document.getElementById("bgm"); if(!a)return; try{a.pause();}catch(e){} a.dataset.curKey=""; window.VN_MUSIC_UPDATE_BTNS();};
+window.VN_MUSIC_TOGGLE=()=>{
+  window.VN_MUSIC_STATE.on=!window.VN_MUSIC_STATE.on; window.VN_MUSIC_SAVE();
+  if(!window.VN_MUSIC_STATE.on){window.VN_MUSIC_STOP();}
+  else{
+    // Balikin lagu sesuai posisi: kalau lagi chat, lagu karakter, kalau nggak, lagu menu
+    if(document.body.classList.contains("chatting")&&cur)window.VN_MUSIC_PLAY(cur.id);
+    else window.VN_MUSIC_PLAY("menu");
+  }
+  window.VN_MUSIC_UPDATE_BTNS();
+  window.VN_MUSIC_SYNC_UI();
+};
+window.VN_MUSIC_UPDATE_BTNS=()=>{
+  const on=window.VN_MUSIC_STATE.on;
+  const b1=document.getElementById("musicBtn"); if(b1){b1.textContent=on?"🎵":"🔇"; b1.classList.toggle("off",!on); b1.title=on?"Matikan musik":"Nyalakan musik";}
+  const b2=document.getElementById("mMusic"); if(b2){b2.textContent=on?"🎵 Musik: Nyala":"🔇 Musik: Mati";}
+};
+window.VN_MUSIC_SYNC_UI=()=>{
+  const st=window.VN_MUSIC_STATE;
+  const onEl=document.getElementById("musOn"); if(onEl)onEl.checked=!!st.on;
+  const volEl=document.getElementById("musVol"); if(volEl)volEl.value=Math.round((st.vol||0.7)*100);
+  const volVal=document.getElementById("musVolVal"); if(volVal)volVal.textContent=Math.round((st.vol||0.7)*100)+"%";
+  VN_MUSIC_KEYS.forEach(k=>{
+    const inp=document.getElementById("mus-"+k); if(inp){inp.value=(st.urls||{})[k]||""; inp.placeholder=VN_MUSIC_DEFAULT[k];}
+  });
+  window.VN_MUSIC_UPDATE_BTNS();
+};
+try{
+  const _bgm=document.getElementById("bgm");
+  if(_bgm){
+    _bgm.addEventListener("error",()=>{const s=document.getElementById("musStatus"); if(s)s.textContent="Lagu nggak ketemu. Cek nama file di folder music/ atau link di atas.";});
+  }
+  const _mBtn=document.getElementById("musicBtn"); if(_mBtn)_mBtn.onclick=()=>window.VN_MUSIC_TOGGLE();
+  const _mMusic=document.getElementById("mMusic"); if(_mMusic)_mMusic.onclick=()=>window.VN_MUSIC_TOGGLE();
+  const _title=document.getElementById("title"); if(_title)_title.addEventListener("click",()=>{setTimeout(()=>window.VN_MUSIC_PLAY("menu"),100);});
+  const _toMenu=document.getElementById("toMenu"); if(_toMenu)_toMenu.addEventListener("click",()=>{setTimeout(()=>window.VN_MUSIC_PLAY("menu"),150);});
+  const _gear=document.getElementById("gear"); if(_gear)_gear.addEventListener("click",()=>{setTimeout(()=>window.VN_MUSIC_SYNC_UI(),50);});
+  const _mSet=document.getElementById("mSet"); if(_mSet)_mSet.addEventListener("click",()=>{setTimeout(()=>window.VN_MUSIC_SYNC_UI(),50);});
+  const _musOn=document.getElementById("musOn"); if(_musOn)_musOn.onchange=()=>{window.VN_MUSIC_STATE.on=_musOn.checked; window.VN_MUSIC_SAVE(); if(!window.VN_MUSIC_STATE.on)window.VN_MUSIC_STOP(); else if(document.body.classList.contains("chatting")&&cur)window.VN_MUSIC_PLAY(cur.id); else window.VN_MUSIC_PLAY("menu"); window.VN_MUSIC_UPDATE_BTNS();};
+  const _musVol=document.getElementById("musVol"); if(_musVol)_musVol.oninput=()=>{const v=Math.max(0,Math.min(100,parseInt(_musVol.value)||70))/100; window.VN_MUSIC_STATE.vol=v; window.VN_MUSIC_SAVE(); const a=document.getElementById("bgm"); if(a)a.volume=v; const vv=document.getElementById("musVolVal"); if(vv)vv.textContent=Math.round(v*100)+"%";};
+  VN_MUSIC_KEYS.forEach(k=>{
+    const inp=document.getElementById("mus-"+k); if(inp)inp.onchange=()=>{window.VN_MUSIC_STATE.urls=window.VN_MUSIC_STATE.urls||{}; const v=inp.value.trim(); if(v)window.VN_MUSIC_STATE.urls[k]=v; else delete window.VN_MUSIC_STATE.urls[k]; window.VN_MUSIC_SAVE(); const s=document.getElementById("musStatus"); if(s)s.textContent="Link lagu "+k+" tersimpan.";};
+  });
+  const _testMenu=document.getElementById("musTestMenu"); if(_testMenu)_testMenu.onclick=()=>{window.VN_MUSIC_STATE.on=true; window.VN_MUSIC_SAVE(); window.VN_MUSIC_UPDATE_BTNS(); window.VN_MUSIC_PLAY("menu"); const s=document.getElementById("musStatus"); if(s)s.textContent="Ngetes lagu menu... Kalau nggak bunyi, cek nama file / link.";};
+  const _testChar=document.getElementById("musTestChar"); if(_testChar)_testChar.onclick=()=>{if(!cur){const s=document.getElementById("musStatus"); if(s)s.textContent="Pilih karakter dulu baru tes lagu karakter."; return;} window.VN_MUSIC_STATE.on=true; window.VN_MUSIC_SAVE(); window.VN_MUSIC_UPDATE_BTNS(); const a=document.getElementById("bgm"); if(a){a.dataset.curKey="";} window.VN_MUSIC_PLAY(cur.id); const s=document.getElementById("musStatus"); if(s)s.textContent="Ngetes lagu "+cur.name+"...";};
+  // Simpan juga pas pencet Simpan di Pengaturan (form submit)
+  const _form=document.getElementById("f"); if(_form)_form.addEventListener("submit",()=>{window.VN_MUSIC_SAVE();});
+  window.VN_MUSIC_UPDATE_BTNS();
+}catch(e){}
+
 const MAX_HIST=24; // jumlah pesan terakhir yang dikirim ke AI (12 bolak-balik)
 function trimHist(){const m=hist.slice(-MAX_HIST);while(m.length&&m[0].role!=="user")m.shift();return m}
 async function ask(){
   const msgs=trimHist();
-  const sys=`Kamu adalah ${cur.name}. ${cur.per} Ini percakapan bergaya visual novel dengan pemain. Tetap dalam karakter.${(window.OUTFIT_NOTE?window.OUTFIT_NOTE():"")}${(window.AFF_NOTE?window.AFF_NOTE():"")} Balas dalam bahasa Indonesia santai, 1-3 kalimat, tanpa markdown dan tanpa tanda bintang aksi. WAJIB: Awali SEMUA balasan dengan SATU tag emosi, tanpa kecuali. Format: [senang] isi balasan. Pilih SATU dari: ${EMO.map(x=>"["+x+"]").join(" ")}. Contoh: [malu] E-eh... jangan lihatin aku begitu dong. Dilarang balas tanpa tag.`;
+  const sys=`Kamu adalah ${cur.name}. ${cur.per} Ini percakapan bergaya visual novel dengan pemain. Tetap dalam karakter.${(window.OUTFIT_NOTE?window.OUTFIT_NOTE():"")}${(window.AFF_NOTE?window.AFF_NOTE():"")}${(window.VN_MEM_NOTE?window.VN_MEM_NOTE():"")} Balas dalam bahasa Indonesia santai, 1-3 kalimat, tanpa markdown dan tanpa tanda bintang aksi. WAJIB: Awali SEMUA balasan dengan SATU tag emosi, tanpa kecuali. Format: [senang] isi balasan. Pilih SATU dari: ${EMO.map(x=>"["+x+"]").join(" ")}. Contoh: [malu] E-eh... jangan lihatin aku begitu dong. Dilarang balas tanpa tag.`;
   if(CFG.prov==="demo"){await new Promise(r=>setTimeout(r,600));let e;do{e=EMO[Math.floor(Math.random()*EMO.length)]}while(e===lastE);return`[${e}] ${DEMO[e]}`}
   if(CFG.prov==="anthropic"){
     const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":CFG.key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},body:JSON.stringify({model:CFG.model,max_tokens:300,system:sys,messages:msgs})});
@@ -579,7 +896,7 @@ async function send(){const v=$("inp").value.trim();if(!v||busy)return;busy=true
   $("you").textContent="Kamu: "+v;hist.push({role:"user",content:v});logs.push({me:1,t:v});say("…","mikir",true);
   try{const raw=await ask();lastE=tandaiEmosi(raw); // semua balasan ditandai
     const bersih=raw.replace(/^\s*\[\w+\]\s*/,"").trim();
-    hist.push({role:"assistant",content:raw});logs.push({me:0,t:bersih,emo:lastE});say(bersih,lastE);if(window.VN_REWARD)VN_REWARD(v,lastE)}
+    hist.push({role:"assistant",content:raw});logs.push({me:0,t:bersih,emo:lastE});say(bersih,lastE);if(window.VN_REWARD)VN_REWARD(v,lastE);if(window.VN_AFTER_CHAT)window.VN_AFTER_CHAT(v,bersih);if(window.VN_CHECK_EVENT)window.VN_CHECK_EVENT();}
   catch(err){hist.pop();logs.pop();say("Koneksi gagal: "+err.message+". Cek pengaturan (⚙): API key, model, atau URL.","sedih",true)}
   busy=false;$("inp").focus()}
 $("send").onclick=send;$("inp").onkeydown=e=>{if(e.key==="Enter")send()};
@@ -598,7 +915,7 @@ $("restoreFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new
 
 $("f").onsubmit=e=>{e.preventDefault();const _pr=PRESETS[$("cProv").value]||PRESETS.openai;Object.assign(CFG,{prov:$("cProv").value,key:$("cKey").value.trim(),model:$("cModel").value.trim()||_pr.model,url:$("cUrl").value.trim()||_pr.url});
   saveCFG();$("cfg").classList.remove("on")};
-$("reset").onclick=()=>{$("cfg").classList.remove("on");openChat(cur)};
+$("reset").onclick=()=>{if(confirm("Ulang obrolan? Riwayat chat karakter ini akan dihapus, tapi ringkasan ingatan tetap disimpan. Lanjut?")){try{localStorage.removeItem("vn-hist-"+cur.id);localStorage.removeItem("vn-log-"+cur.id);}catch(e){}} $("cfg").classList.remove("on");openChat(cur)};
 $("swap").onclick=()=>{$("cfg").classList.remove("on");document.body.classList.remove("chatting")};
 $("go").onclick=()=>{if(sel)openChat(sel)};
 try{const s=localStorage.getItem("vn-char"),c=C.find(x=>x.id===s);if(c)choose(c)}catch(e){}
