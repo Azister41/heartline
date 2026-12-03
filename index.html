@@ -223,6 +223,50 @@ button.hs:focus-visible{outline:3px solid #fff}
 #mAbout2{width:46px;height:46px;padding:0;color:var(--gold);text-decoration:none;text-shadow:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.85))}
 #mAbout2 svg{display:block;width:100%;height:100%}
 #mAbout2:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:50%}
+
+/* === GANTI PAKAIAN 👕 === */
+#outfitb{font:inherit;font-weight:700;cursor:pointer;height:32px;min-width:36px;padding:0 8px;border-radius:12px;border:2px solid #8f99bf;background:#1b2147;color:#fff;font-size:17px}
+#outfitb:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (min-aspect-ratio:6/5){#outfitb{height:calc(var(--u)*3.4);min-width:calc(var(--u)*4.2);font-size:calc(var(--u)*1.7)}}
+#oLab[hidden]{display:none!important}
+#oToast{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:3;padding:8px 16px;border-radius:999px;background:rgba(13,19,48,.92);border:1.5px solid #b8893a;color:#fff1c4;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s}
+#oToast.on{opacity:1}
+
+/* === HUD KOIN & KEDEKATAN, LEMARI, BONUS HARIAN === */
+#hud{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;padding:max(10px,env(safe-area-inset-top)) 12px 0;pointer-events:none;z-index:3}
+#hudAf,#hudCo{background:rgba(13,19,48,.78);border:1.5px solid #b8893a;color:#fff1c4;font-size:13px;font-weight:700;padding:5px 12px;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+#hudAf{display:grid;gap:3px;min-width:128px;border-radius:14px}
+#hudCo{border-radius:999px}
+#hGain{color:#8fe8a8;margin-left:4px}
+#hAfB{display:block;height:5px;border-radius:99px;background:#1b2147;overflow:hidden}
+#hAfB b{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff7ab8,#ff4fa0);transition:width .3s}
+#hudCo.pop{animation:cpop .6s}
+@keyframes cpop{30%{transform:scale(1.15)}}
+@media (min-aspect-ratio:6/5){#hud{padding:calc(var(--u)*1) calc(var(--u)*1.4) 0}#hudAf,#hudCo{font-size:calc(var(--u)*1.6);padding:calc(var(--u)*.5) calc(var(--u)*1.2)}}
+@media (prefers-reduced-motion:reduce){#hudCo.pop{animation:none}}
+#gToast{position:absolute;left:50%;top:64px;transform:translateX(-50%);z-index:3;max-width:90%;text-align:center;padding:8px 16px;border-radius:999px;background:rgba(13,19,48,.94);border:1.5px solid #ff4fa0;color:#fff1c4;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s}
+#gToast.on{opacity:1}
+@media (min-aspect-ratio:6/5){#gToast{top:calc(var(--u)*5);font-size:calc(var(--u)*1.7)}#oToast{top:calc(var(--u)*1.4)}}
+#lem{position:absolute;inset:0;background:rgba(8,12,30,.88);display:none;align-items:center;justify-content:center;padding:16px;z-index:6}
+#lem.on{display:flex}
+#lem .panel{background:#2c3150;border:2px solid var(--silver);border-radius:16px;padding:18px;width:min(440px,100%);max-height:100%;overflow:auto;display:grid;gap:10px;color:#fff}
+#lem h3{font-size:18px}
+#lem .hint{font-size:13px;color:#aab3d3}
+#lemList{display:grid;gap:8px}
+.lemRow{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#1b2147;border:1.5px solid #8f99bf;border-radius:12px;padding:10px 12px}
+.lemRow b{color:#fff1c4}
+#lem button{font:inherit;font-weight:700;cursor:pointer;border:2px solid var(--silver);border-radius:12px;background:#1b2147;color:#fff;padding:8px 12px;font-size:13px}
+#lem button.pri{background:linear-gradient(180deg,#d63a85,#b82a6c)}
+#lem button:disabled{opacity:.6;cursor:default}
+#lem .acts{display:flex;justify-content:flex-end}
+#lem :focus-visible{outline:3px solid #fff;outline-offset:2px}
+#daily{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(8,12,30,.88);z-index:45}
+#daily.on{display:flex}
+#daily .panel{width:min(360px,100%);text-align:center;background:var(--plate);border:2px solid var(--gold);border-radius:14px;padding:20px}
+#daily h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;color:#fff1c4;margin-bottom:8px}
+#dailyT{font-size:16px;line-height:1.7;color:#fff;margin-bottom:14px}
+#dailyT b{font-size:28px;color:var(--gold)}
+#dailyT small{font-size:12px;color:var(--mist)}
 </style>
 </head>
 <body>
@@ -240,6 +284,7 @@ button.hs:focus-visible{outline:3px solid #fff}
   <p id="aStat"></p>
   <button type="button" class="mBtn" id="aDl" style="font-size:18px;width:100%;margin-bottom:10px">Unduh / perbarui data game</button>
   <button type="button" class="mBtn" id="aClose" style="font-size:20px;width:100%">Tutup</button></div></div>
+<div id="daily"><div class="panel"><h2>Bonus harian!</h2><p id="dailyT"></p><button type="button" class="mBtn" id="dailyOk" style="font-size:20px;width:100%">Ambil</button></div></div>
 <div id="dl"><div class="panel"><h2>Mengunduh data game</h2><p id="dlTxt">…</p><div id="dlBar"><i id="dlFill"></i></div><p id="dlNote"></p><button type="button" class="mBtn" id="dlSkip" style="font-size:18px;width:100%">Lewati</button></div></div>
 <header>
   <button id="toMenu" type="button">‹ Menu</button>
@@ -251,12 +296,13 @@ button.hs:focus-visible{outline:3px solid #fff}
 <div id="chat">
   <div id="stage"><div id="bg"></div>
   <img id="sprite" alt="Karakter">
+  <div id="hud"><div id="hudAf"><span id="hAfT"></span><i id="hAfB"><b></b></i></div><div id="hudCo">🪙 <span id="hCo">0</span><span id="hGain"></span></div></div>
   <div id="box"><i class="co c1"></i><i class="co c2"></i><i class="co c3"></i><i class="co c4"></i>
     <div id="cname"><span id="cn"></span></div>
     <div id="tools"><button id="logb">LOG</button><button id="gear" aria-label="Pengaturan">⚙</button></div>
     <div id="you"></div>
     <div id="text" aria-live="polite"></div><i id="next" aria-hidden="true">▼</i>
-    <div id="row"><button id="kbToggle" type="button" title="Keyboard game">⌨</button><button id="helpb" type="button" title="Bantu aku" aria-label="Bantu aku">🛠</button><input id="inp" placeholder="Ketik pesanmu… (tap ⌨)" autocomplete="off" readonly inputmode="none"><button id="send">Kirim</button></div>
+    <div id="row"><button id="kbToggle" type="button" title="Keyboard game">⌨</button><button id="helpb" type="button" title="Bantu aku" aria-label="Bantu aku">🛠</button><button id="outfitb" type="button" title="Ganti pakaian" aria-label="Ganti pakaian" hidden>👕</button><input id="inp" placeholder="Ketik pesanmu… (tap ⌨)" autocomplete="off" readonly inputmode="none"><button id="send">Kirim</button></div>
       
   </div>
 <div id="kb">
@@ -272,12 +318,14 @@ button.hs:focus-visible{outline:3px solid #fff}
   <div id="cfg"><form id="f">
     <label>Penyedia AI<select id="cProv"><option value="demo">Demo (tanpa AI, ekspresi acak)</option><option value="anthropic">Anthropic (Claude)</option><option value="openai">OpenAI (ChatGPT)</option><option value="groq">Groq - Gratis & Paling Cepat</option><option value="gemini">Gemini - Gratis Google</option><option value="openrouter">OpenRouter - Banyak Model Gratis</option><option value="deepseek">DeepSeek</option><option value="mistral">Mistral</option><option value="pollinations">Pollinations - Gratis Tanpa Key</option></select></label><p class="hint">Tips gratis: Groq paling cepat, Gemini jatah paling gede, Pollinations nggak perlu API key sama sekali.</p>
     <label>API key<input id="cKey" type="password" autocomplete="off"></label><p class="hint" id="keyst">Key belum tersimpan.</p><div style="display:flex;gap:8px"><button type="button" id="backupKey" style="flex:1">Backup Key (download)</button><button type="button" id="restoreKey" style="flex:1">Restore Key</button><input type="file" id="restoreFile" accept=".txt,.json" style="display:none"></div>
+    <label id="oLab" hidden>Pakaian<select id="cOutfit"></select></label>
     <label>Model<input id="cModel" placeholder="claude-sonnet-4-6"></label>
     <label>URL endpoint (khusus OpenAI)<input id="cUrl" placeholder="https://api.openai.com/v1/chat/completions"></label>
     <p class="hint">API key hanya disimpan di browser ini dan dikirim langsung ke penyedia pilihanmu.</p>
     <p class="hint" id="bgst"></p><p class="hint" id="spst"></p><label>Upload Semua Ekspresi (Otomatis)</label><p class="hint" id="exprHint">Upload 1 gambar per ekspresi untuk karakter yang lagi dipilih. Nanti kalau AI bales [marah] -> gambar marah yang muncul otomatis, [senang] -> gambar senang, begitu seterusnya.</p><p class="hint" id="exprStatus"></p><div id="exprGrid"></div><button type="button" id="clearExpr" style="margin-top:6px">Hapus Semua Upload → Kembali ke Bawaan Tertanam</button><label style="margin-top:10px">Uji ekspresi (pratinjau gambar PNG)</label><div id="chips"></div>
     <div class="acts"><button type="button" id="swap">Ganti karakter</button><button type="button" id="reset">Ulang obrolan</button><button type="submit">Simpan</button></div>
   </form></div>
+  <div id="lem"><div class="panel"><h3 id="lemT">Lemari</h3><p class="hint" id="lemInfo"></p><div id="lemList"></div><div class="acts"><button type="button" id="lemX">Tutup</button></div></div></div>
   <div id="hlp"><div class="panel">
     <h3>🛠 Bantu aku: edit file HTML</h3>
     <p class="hint">Upload file HTML dan tulis mau diubah apa. Karakter akan mempelajari dan mengeditnya, lalu kamu lihat preview dan pilih Terima atau Tolak.</p>
@@ -496,13 +544,16 @@ function buildExprUpload(){
     item.append(img,b,tag,linkIn,saveBtn,up,del);grid.appendChild(item);
   });
 }
+function outfitOf(c){try{const o=localStorage.getItem("vn-outfit-"+c.id)||"";return (o&&window.VN_OWNS&&!window.VN_OWNS(c,o))?"":o}catch(e){return""}}
 function setImg(e){const im=$("sprite"),c=cur;im.classList.remove("fb");
   if(e==="kerja"){const _k=getExprMap().kerja;if(!(_k&&String(_k).trim())&&!(c&&c.sp&&c.sp.kerja))e="mikir"} // belum ada gambar kerja -> pakai ekspresi mikir
+  const _o=(c&&c.outfits&&c.outfits.some(x=>x.id===outfitOf(c)))?outfitOf(c):""; // pakaian aktif ("" = bawaan)
   const _up=getExprMap()[e];
-  const up=(_up&&typeof _up==="string"&&_up.trim())?_up.trim():null; // kalau upload kosong/rusak, pakai yang tertanam
-  const applyFade=(setSrc)=>{ if(im.dataset.curE===e && im.src && !im.classList.contains("fb")) return; im.dataset.curE=e; im.classList.add("fading"); setTimeout(()=>{ setSrc(); },160); };
+  const up=(_up&&typeof _up==="string"&&_up.trim()&&!(_o&&e!=="kerja"))?_up.trim():null; // kalau upload kosong/rusak, pakai yang tertanam
+  const applyFade=(setSrc)=>{ const _key=e+"|"+_o; if(im.dataset.curE===_key && im.src && !im.classList.contains("fb")) return; im.dataset.curE=_key; im.classList.add("fading"); setTimeout(()=>{ setSrc(); },160); };
   if(up){applyFade(()=>{im.onload=()=>{im.classList.remove("fading");shiftL()};im.onerror=()=>{im.onerror=null;im.classList.add("fb");im.classList.remove("fading");im.src=c.img;shiftL()};im.src=AS(up)});return}
-  const f=[c.sp&&c.sp[e],`karakter/${c.id}/${e}.png`,c.sp&&c.sp.normal,`karakter/${c.id}/normal.png`].filter(Boolean).map(u=>AS(u));let i=0;
+  const _of=_o?["webp","png"].map(x=>`karakter/${c.id}/${_o}/${e}.${x}`).concat(["webp","png"].map(x=>`karakter/${c.id}/${_o}/normal.${x}`)):[];
+  const f=[..._of,c.sp&&c.sp[e],`karakter/${c.id}/${e}.png`,c.sp&&c.sp.normal,`karakter/${c.id}/normal.png`].filter(Boolean).map(u=>AS(u));let i=0;
   im.onload=()=>{im.classList.remove("fading");shiftL();measure(im.src)};
   im.onerror=()=>{i++;if(i<f.length)im.src=f[i];else{im.onerror=null;im.classList.add("fb");im.classList.remove("fading");im.src=c.img;shiftL()}};
   applyFade(()=>{im.src=f[0]});}
@@ -517,7 +568,7 @@ const MAX_HIST=24; // jumlah pesan terakhir yang dikirim ke AI (12 bolak-balik)
 function trimHist(){const m=hist.slice(-MAX_HIST);while(m.length&&m[0].role!=="user")m.shift();return m}
 async function ask(){
   const msgs=trimHist();
-  const sys=`Kamu adalah ${cur.name}. ${cur.per} Ini percakapan bergaya visual novel dengan pemain. Tetap dalam karakter. Balas dalam bahasa Indonesia santai, 1-3 kalimat, tanpa markdown dan tanpa tanda bintang aksi. WAJIB: Awali SEMUA balasan dengan SATU tag emosi, tanpa kecuali. Format: [senang] isi balasan. Pilih SATU dari: ${EMO.map(x=>"["+x+"]").join(" ")}. Contoh: [malu] E-eh... jangan lihatin aku begitu dong. Dilarang balas tanpa tag.`;
+  const sys=`Kamu adalah ${cur.name}. ${cur.per} Ini percakapan bergaya visual novel dengan pemain. Tetap dalam karakter.${(window.OUTFIT_NOTE?window.OUTFIT_NOTE():"")}${(window.AFF_NOTE?window.AFF_NOTE():"")} Balas dalam bahasa Indonesia santai, 1-3 kalimat, tanpa markdown dan tanpa tanda bintang aksi. WAJIB: Awali SEMUA balasan dengan SATU tag emosi, tanpa kecuali. Format: [senang] isi balasan. Pilih SATU dari: ${EMO.map(x=>"["+x+"]").join(" ")}. Contoh: [malu] E-eh... jangan lihatin aku begitu dong. Dilarang balas tanpa tag.`;
   if(CFG.prov==="demo"){await new Promise(r=>setTimeout(r,600));let e;do{e=EMO[Math.floor(Math.random()*EMO.length)]}while(e===lastE);return`[${e}] ${DEMO[e]}`}
   if(CFG.prov==="anthropic"){
     const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":CFG.key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},body:JSON.stringify({model:CFG.model,max_tokens:300,system:sys,messages:msgs})});
@@ -528,7 +579,7 @@ async function send(){const v=$("inp").value.trim();if(!v||busy)return;busy=true
   $("you").textContent="Kamu: "+v;hist.push({role:"user",content:v});logs.push({me:1,t:v});say("…","mikir",true);
   try{const raw=await ask();lastE=tandaiEmosi(raw); // semua balasan ditandai
     const bersih=raw.replace(/^\s*\[\w+\]\s*/,"").trim();
-    hist.push({role:"assistant",content:raw});logs.push({me:0,t:bersih,emo:lastE});say(bersih,lastE)}
+    hist.push({role:"assistant",content:raw});logs.push({me:0,t:bersih,emo:lastE});say(bersih,lastE);if(window.VN_REWARD)VN_REWARD(v,lastE)}
   catch(err){hist.pop();logs.pop();say("Koneksi gagal: "+err.message+". Cek pengaturan (⚙): API key, model, atau URL.","sedih",true)}
   busy=false;$("inp").focus()}
 $("send").onclick=send;$("inp").onkeydown=e=>{if(e.key==="Enter")send()};
@@ -784,8 +835,12 @@ function ensure(force){
     await new Promise(r=>setTimeout(r,700));dl.classList.remove("on");return true
   })().catch(()=>false).then(v=>{running=null;stat();return v});
   return running}
-window.VN_ENSURE=()=>ensure(false);
-$("aDl").onclick=()=>{$("about").classList.remove("on");ensure(true)};
+async function opt(force){await window.VN_READY;if(!db||!/^https?:$/.test(location.protocol))return;
+  const pairs=[];C.forEach(c=>(c.outfits||[]).forEach(o=>[...EMO,"kerja"].forEach(e=>pairs.push(["webp","png"].map(x=>"karakter/"+c.id+"/"+o.id+"/"+e+"."+x)))));
+  for(const pr of pairs){if(!force&&pr.some(u=>MAP[u]))continue;
+    for(const u of pr){try{const r=await fetch(u,{cache:force?"reload":"default"});if(!r.ok)continue;const b=await r.blob();if(!b.size||!/^image\//.test(b.type))continue;if(await putRow(u,b))MAP[u]=URL.createObjectURL(b);break}catch(e){}}}}
+window.VN_ENSURE=()=>ensure(false).then(v=>{opt(false);return v});
+$("aDl").onclick=()=>{$("about").classList.remove("on");ensure(true).then(()=>opt(true))};
 $("mAbout").addEventListener("click",()=>{window.VN_READY.then(stat)});
 })();
 
@@ -805,7 +860,7 @@ function bgOf(el,u){if(!u)return;const m=new Image();m.onload=()=>{el.style.back
 window.VN_ASSET_LIST=[TITLE_IMG,MENU_IMG];(window.VN_READY||Promise.resolve()).then(()=>{bgOf(T,AS(TITLE_IMG));bgOf(M,AS(MENU_IMG))});
 function lastChar(){try{return C.find(x=>x.id===localStorage.getItem("vn-char"))||null}catch(e){return null}}
 function showMenu(){const c=lastChar();$("mCont").hidden=!c;if(c)$("mContWho").textContent=c.name;M.classList.add("on")}
-function leaveTitle(){if(T.classList.contains("out")||!T.classList.contains("on"))return;showMenu();T.classList.add("out");setTimeout(()=>{T.classList.remove("on","out")},450)}
+function leaveTitle(){if(T.classList.contains("out")||!T.classList.contains("on"))return;showMenu();if(window.VN_DAILY)setTimeout(window.VN_DAILY,500);T.classList.add("out");setTimeout(()=>{T.classList.remove("on","out")},450)}
 T.classList.add("on");
 T.onclick=leaveTitle;
 T.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();leaveTitle()}};
@@ -840,6 +895,117 @@ function lay(){if(!NW)return;const W=M.clientWidth,H=M.clientHeight,k=Math.max(W
 (window.VN_READY||Promise.resolve()).then(()=>{const u=(window.VN_ASSET_LIST||[])[1];if(!u)return;const m=new Image();m.onload=()=>{NW=m.naturalWidth;NH=m.naturalHeight;lay()};m.src=AS(u)});
 addEventListener("resize",lay);
 new MutationObserver(lay).observe(M,{attributes:true,attributeFilter:["class"]});
+})();
+
+// === EKONOMI KOIN, KEDEKATAN, LEMARI PAKAIAN, BONUS HARIAN ===
+// Semua data tersimpan di browser pemain (bukan anti-curang, cocok untuk game santai).
+(function(){
+// ----- ATUR ANGKA DI SINI -----
+const K={
+  koinPerChat:2,         // koin tiap obrolan yang sah
+  batasKoinHarian:80,    // maksimal koin dari ngobrol per hari
+  bonusHarian:20,        // bonus login harian (hari pertama)
+  bonusStreak:5,         // tambahan per hari berturut-turut
+  maksStreak:5,          // streak yang masih menambah bonus
+  afPerChat:1,           // poin kedekatan tiap obrolan sah
+  afBonusEmosi:1,        // bonus kalau karakter membalas senang / ketawa / malu
+  batasAfHarian:25,      // maksimal poin kedekatan per karakter per hari
+  levelAf:[0,30,90,180,300],
+  namaLevel:["Kenalan","Teman","Akrab","Dekat","Spesial"],
+  bonusNaikLevel:30,     // koin hadiah tiap naik level
+  minHuruf:10,           // pesan minimal sekian huruf supaya dihitung
+  jedaDetik:6            // jeda minimal antar obrolan yang dihitung
+};
+// pakaian: id = nama folder di repo, nama = tulisan di layar, harga = koin (kosong = gratis), lv = butuh kedekatan level berapa
+const OUTFITS={ kirana:[{id:"kasual",nama:"Kasual",harga:200,lv:2}] };
+const AFF_EMO=["senang","ketawa","malu"];
+// <PURE>
+const KEY="vn-game";
+const pad=n=>String(n).padStart(2,"0");
+const fmt=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const hari=()=>fmt(new Date());
+const kemarin=()=>{const d=new Date();d.setDate(d.getDate()-1);return fmt(d)};
+function norm(g,today){g=g&&typeof g==="object"?g:{};g.coins=+g.coins||0;g.aff=g.aff||{};g.owned=g.owned||{};g.affToday=g.affToday||{};g.coinToday=+g.coinToday||0;g.streak=+g.streak||0;
+  if(g.day!==today){g.day=today;g.coinToday=0;g.affToday={}}return g}
+const lvOf=p=>{let l=0;K.levelAf.forEach((t,i)=>{if(p>=t)l=i});return l};
+const bonusFor=st=>K.bonusHarian+K.bonusStreak*(Math.min(st,K.maksStreak)-1);
+// hitung hadiah satu obrolan; ubah g, kembalikan ringkasan
+function hitung(g,cid,text,emo,now){
+  const out={ok:false,koin:0,af:0,naik:0};
+  const t=String(text||"").toLowerCase().replace(/\s+/g," ").trim();
+  const huruf=(t.match(/[a-z\u00c0-\u024f]/g)||[]).length;
+  if(huruf<K.minHuruf||t===g.lastText||now-(g.lastAt||0)<K.jedaDetik*1000)return out;
+  g.lastText=t;g.lastAt=now;out.ok=true;
+  const kk=Math.min(K.koinPerChat,K.batasKoinHarian-g.coinToday);
+  if(kk>0){g.coins+=kk;g.coinToday+=kk;out.koin+=kk}
+  const sisa=K.batasAfHarian-(g.affToday[cid]||0);
+  if(sisa>0){const add=Math.min(K.afPerChat+(AFF_EMO.includes(emo)?K.afBonusEmosi:0),sisa);
+    const lama=lvOf(g.aff[cid]||0);g.aff[cid]=(g.aff[cid]||0)+add;g.affToday[cid]=(g.affToday[cid]||0)+add;out.af=add;
+    const baru=lvOf(g.aff[cid]);if(baru>lama){out.naik=baru;g.coins+=K.bonusNaikLevel;out.koin+=K.bonusNaikLevel}}
+  return out}
+// </PURE>
+function load(){let g={};try{g=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}return norm(g,hari())}
+function save(g){try{localStorage.setItem(KEY,JSON.stringify(g))}catch(e){}}
+Object.keys(OUTFITS).forEach(id=>{const c=C.find(x=>x.id===id);if(c)c.outfits=OUTFITS[id]});
+const list=c=>[{id:"",nama:"Bawaan"}].concat((c&&c.outfits)||[]);
+const owned=(c,x)=>!x.id||!x.harga||(load().owned[c.id]||[]).includes(x.id);
+window.VN_OWNS=(c,o)=>{if(!o)return true;const x=((c&&c.outfits)||[]).find(y=>y.id===o);return !!x&&owned(c,x)};
+const get=c=>{const o=c?outfitOf(c):"";return list(c).some(x=>x.id===o)?o:""};
+const nameOf=c=>(list(c).find(x=>x.id===get(c))||{nama:"Bawaan"}).nama;
+const levelOf=c=>lvOf(load().aff[c.id]||0);
+// ---- catatan untuk AI ----
+const SIKAP=["masih baru kenal, bicara agak sopan dan menjaga jarak","mulai berteman, lebih santai","sudah akrab, hangat dan sering bercanda","sangat dekat, perhatian dan terbuka","hubungan sangat istimewa, penuh perhatian tapi tetap sopan"];
+window.OUTFIT_NOTE=()=>{const c=cur;return(c&&get(c))?(' Saat ini kamu sedang memakai pakaian "'+nameOf(c)+'".'):""};
+window.AFF_NOTE=()=>{const c=cur;if(!c||CFG.prov==="demo")return"";const l=levelOf(c);return" Tingkat kedekatanmu dengan pemain: "+K.namaLevel[l]+" ("+(l+1)+" dari "+K.levelAf.length+"), yaitu "+SIKAP[l]+"."};
+// ---- tampilan ----
+let tm1,tm2;
+function toast(id,s,ms){let t=$(id);if(!t){t=document.createElement("div");t.id=id;$("stage").appendChild(t)}t.textContent=s;t.classList.add("on");const k=id==="oToast"?"tm1":"tm2";clearTimeout(k==="tm1"?tm1:tm2);const h=setTimeout(()=>t.classList.remove("on"),ms||1700);if(k==="tm1")tm1=h;else tm2=h}
+function hud(){const c=cur;if(!c)return;const g=load(),p=g.aff[c.id]||0,l=lvOf(p),T=K.levelAf,nx=T[l+1];
+  $("hCo").textContent=g.coins;$("hAfT").textContent="❤ Lv"+(l+1)+" "+K.namaLevel[l]+(nx?"":" · MAX");
+  $("hAfB").firstChild.style.width=(nx?Math.round(100*(p-T[l])/(nx-T[l])):100)+"%"}
+function gainFx(n){const el=$("hGain");el.textContent=n>0?"+"+n:"";const b=$("hudCo");b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");clearTimeout(gainFx.t);gainFx.t=setTimeout(()=>{el.textContent=""},1500)}
+window.VN_REWARD=(text,emo)=>{
+  if(CFG.prov==="demo"||!cur)return;
+  const g=load(),r=hitung(g,cur.id,text,emo,Date.now());
+  if(!r.ok)return;save(g);hud();if(r.koin)gainFx(r.koin);
+  if(r.naik){toast("gToast","❤ Kedekatan naik: "+K.namaLevel[r.naik]+" (Lv"+(r.naik+1)+")! +"+K.bonusNaikLevel+" 🪙",2600)}}
+// ---- pakaian ----
+function curExpr(){return(($("sprite").dataset.curE||"normal").split("|")[0])||"normal"}
+function wear(c,o){try{o?localStorage.setItem("vn-outfit-"+c.id,o):localStorage.removeItem("vn-outfit-"+c.id)}catch(e){}
+  sync();const e=curExpr();setImg(e==="kerja"?"normal":e);toast("oToast","Pakaian: "+nameOf(c),1500)}
+function sync(){const c=cur,has=!!(c&&c.outfits&&c.outfits.length);
+  $("outfitb").hidden=!has;const lab=$("oLab");lab.hidden=!has;lab.style.display=has?"":"none";hud();
+  if(!has)return;const s=$("cOutfit"),g=get(c);s.textContent="";
+  list(c).filter(x=>owned(c,x)).forEach(x=>{const op=document.createElement("option");op.value=x.id;op.textContent=x.nama;if(x.id===g)op.selected=true;s.appendChild(op)})}
+function lemari(){const c=cur,g=load(),L=$("lemList");L.textContent="";
+  $("lemT").textContent="Lemari "+c.name.split(" ")[0];
+  const lv=lvOf(g.aff[c.id]||0)+1;
+  $("lemInfo").textContent="Koinmu: "+g.coins+" 🪙  ·  Kedekatan: Lv"+lv+" "+K.namaLevel[lv-1];
+  const pakai=get(c);
+  list(c).forEach(x=>{
+    const row=document.createElement("div");row.className="lemRow";
+    const nm=document.createElement("b");nm.textContent=x.nama;
+    const btn=document.createElement("button");btn.type="button";
+    if(owned(c,x)){btn.textContent=pakai===x.id?"Dipakai":"Pakai";btn.disabled=pakai===x.id;btn.onclick=()=>{wear(c,x.id);lemari()}}
+    else if(lv<(x.lv||1)){btn.textContent="🔒 Butuh Lv"+x.lv+" ("+K.namaLevel[x.lv-1]+")";btn.disabled=true}
+    else if(g.coins<x.harga){btn.textContent="Beli "+x.harga+" 🪙 (koin kurang)";btn.disabled=true}
+    else{btn.className="pri";btn.textContent="Beli "+x.harga+" 🪙";btn.onclick=()=>{
+      if(!confirm("Beli pakaian "+x.nama+" seharga "+x.harga+" koin?"))return;
+      const g2=load();if(g2.coins<x.harga)return;g2.coins-=x.harga;(g2.owned[c.id]=g2.owned[c.id]||[]).push(x.id);save(g2);hud();wear(c,x.id);lemari()}}
+    row.append(nm,btn);L.appendChild(row)});
+  $("lem").classList.add("on")}
+$("outfitb").onclick=()=>{if(cur)lemari()};
+$("lemX").onclick=()=>$("lem").classList.remove("on");
+$("cOutfit").onchange=()=>{const c=cur;if(c)wear(c,$("cOutfit").value)};
+new MutationObserver(sync).observe($("cn"),{childList:true,characterData:true,subtree:true});
+$("gear").addEventListener("click",sync);
+// ---- bonus harian ----
+window.VN_DAILY=()=>{const g=load();if(g.lastDaily===hari())return;
+  const st=g.lastDaily===kemarin()?g.streak+1:1,amt=bonusFor(st);
+  $("dailyT").innerHTML="<b>+"+amt+" 🪙</b><br>"+(st>1?"Hari ke-"+st+" berturut-turut!":"Selamat datang kembali!")+"<br><small>Ngobrol dengan karakter untuk dapat koin dan menambah kedekatan.</small>";
+  $("dailyOk").onclick=()=>{const g2=load();if(g2.lastDaily!==hari()){g2.coins+=amt;g2.lastDaily=hari();g2.streak=st;save(g2)}$("daily").classList.remove("on");hud()};
+  $("daily").classList.add("on")};
+sync();
 })();
 </script>
 </body>
