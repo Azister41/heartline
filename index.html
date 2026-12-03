@@ -318,14 +318,15 @@ button.hs:focus-visible{outline:3px solid #fff}
   <button type="button" class="mBtn" id="mMusic">🎵 Musik: Nyala</button>
 </nav></div>
 <div id="about"><div class="panel"><h2 id="aTitle"></h2>
-  <div style="text-align:center"><span class="badge">MASIH PERKEMBANGAN • v0.3</span></div>
+  <div style="text-align:center"><span class="badge">MASIH PERKEMBANGAN • v0.4</span></div>
   <p>Visual novel ngobrol bebas: pilih satu dari enam karakter, lalu bicara langsung dengannya. Ekspresi karakter ikut berubah sesuai emosinya.</p>
   <div class="infoSec"><h3>🎮 Cara main</h3><ul><li>Pilih karakter di <b>Pilih Jalur</b>, lalu pencet <b>Mulai cerita</b>.</li><li>Ngobrol bebas. Tiap obrolan dapat koin dan poin kedekatan.</li><li>Naik level akan membuka <b>Event Spesial</b> sekali saja. Contoh sudah aktif untuk Kirana.</li><li>Tombol <b>INGATAN</b> di dalam chat untuk lihat apa yang diingat karakter.</li></ul></div>
   <div class="infoSec"><h3>🤖 Cara pakai AI (biar nyambung, bukan acak)</h3><ul><li><b>Demo:</b> tanpa AI, balasan acak. Cuma buat coba tampilan.</li><li><b>Tanpa key:</b> pilih <b>Pollinations</b>, langsung jalan.</li><li><b>Gratis:</b> pilih <b>Groq</b> atau <b>Gemini</b>, daftar gratis lalu tempel key-nya di Pengaturan (⚙).</li><li>Key hanya tersimpan di browser ini dan dikirim langsung ke penyedia pilihanmu.</li></ul></div>
-  <div class="infoSec"><h3>🎵 Tentang musik</h3><p>Lagu per karakter diputar otomatis pas masuk chat. Lagu menu diputar pas di menu utama. Tombol 🎵 di chat atau di menu buat matiin / nyalain. Volume dan link lagu kesimpen di browser ini. Kalau file belum ada, game tetap jalan tanpa lagu.</p><p><b>Cara pasang lagu:</b> 1) Taruh file mp3 di folder yang sama, 2) Atau tempel link lagu di Pengaturan &gt; Musik.</p></div><div class="infoSec"><h3>✅ Yang sudah jadi</h3><ul><li>6 karakter, masing-masing 10 ekspresi.</li><li>Koin, bonus harian, level Kenalan sampai Spesial.</li><li>Lemari Kirana, keyboard game, LOG obrolan.</li><li><b>Baru di v0.2:</b> Event contoh Kirana, ingatan per karakter yang tersimpan, dan menu info ini.</li></ul></div>
+  <div class="infoSec"><h3>🎵 Tentang musik</h3><p>Lagu per karakter diputar otomatis pas masuk chat. Lagu menu diputar pas di menu utama. Tombol 🎵 di chat atau di menu buat matiin / nyalain. <b>Baru di v0.4:</b> Lagu ikut keunduh pas pencet Unduh Data, disimpen di IndexedDB kayak gambar, jadi bisa offline. Kalau file belum ada, game tetap jalan tanpa lagu.</p><p><b>Cara pasang lagu:</b> 1) Taruh file mp3 di folder yang sama, 2) Atau tempel link lagu di Pengaturan &gt; Musik.</p></div><div class="infoSec"><h3>✅ Yang sudah jadi</h3><ul><li>6 karakter, masing-masing 10 ekspresi.</li><li>Koin, bonus harian, level Kenalan sampai Spesial.</li><li>Lemari Kirana, keyboard game, LOG obrolan.</li><li><b>Baru di v0.2:</b> Event contoh Kirana, ingatan per karakter yang tersimpan, dan menu info ini.</li></ul></div>
   <div class="infoSec"><h3>🛠️ Yang lagi dikerjain</h3><ul><li>Event untuk Nadia, Sera, Ayu, Mira, Laras (copy pola Kirana).</li><li>Outfit untuk 5 karakter lain.</li><li>Ending per karakter di level Spesial.</li><li>Galeri ekspresi dan toko hadiah.</li></ul><p>Jadi kalau ada yang belum ada, itu memang belum dibikin, bukan error.</p></div>
   <div class="infoSec"><h3>🧠 Tentang ingatan</h3><p>Karakter ingat nama, hal yang kamu suka, dan topik terakhir. Ingatan tersimpan di browser ini saja. Kalau ganti browser atau hapus data browser, ingatan ikut hilang. Bisa dihapus per karakter dari tombol INGATAN.</p></div>
   <p id="aStat"></p>
+  <p id="aStatMusic" style="font-size:12px!important;color:#8fe8a8!important"></p>
   <button type="button" class="mBtn" id="aDl" style="font-size:18px;width:100%;margin-bottom:10px">Unduh / perbarui data game</button>
   <button type="button" class="mBtn" id="aClose" style="font-size:20px;width:100%">Tutup</button></div></div>
 <div id="daily"><div class="panel"><h2>Bonus harian!</h2><p id="dailyT"></p><button type="button" class="mBtn" id="dailyOk" style="font-size:20px;width:100%">Ambil</button></div></div>
@@ -382,6 +383,8 @@ button.hs:focus-visible{outline:3px solid #fff}
     <label>Laras<input type="text" id="mus-laras" placeholder="music/laras.mp3 atau link"></label>
     <label>Event spesial<input type="text" id="mus-event" placeholder="music/event.mp3 atau link"></label>
     <div style="display:flex;gap:8px;margin-top:10px"><button type="button" id="musTestMenu" style="flex:1">Tes Lagu Menu</button><button type="button" id="musTestChar" style="flex:1">Tes Lagu Karakter Ini</button></div>
+    <div style="display:flex;gap:8px;margin-top:8px"><button type="button" id="musDownloadAll" style="flex:1;background:#2a3a1a;border-color:#d9a850">⬇ Unduh Semua Lagu (Offline)</button><button type="button" id="musClearCache" style="flex:1">Hapus Cache Lagu</button></div>
+    <p class="musHint">Unduh Semua Lagu = simpen 8 lagu ke penyimpanan browser (IndexedDB), biar bisa offline kayak gambar. Totalnya tergantung ukuran mp3 kamu, biasanya 15-30 MB. Kalau ganti link lagu, unduh ulang lagi.</p>
     <p class="musHint" id="musStatus"></p>
     </div>
     <div class="acts"><button type="button" id="swap">Ganti karakter</button><button type="button" id="reset">Ulang obrolan</button><button type="submit">Simpan</button></div>
@@ -881,6 +884,193 @@ try{
   window.VN_MUSIC_UPDATE_BTNS();
 }catch(e){}
 
+
+// ===== TAMBAHAN v0.4: LAGU IKUT KEUNDUH + KESIMPEN DI IndexedDB (OFFLINE) =====
+// CARA KERJA:
+// - Gambar udah dari dulu disimpen di IndexedDB "vn-assets".
+// - Sekarang lagu disimpen di IndexedDB "vn-music-cache", key = nama lagu (menu/kirana/nadia/dll),
+//   isinya {key, url, blob}. Jadi sekali keunduh, lagu diputer dari blob lokal, bukan streaming lagi.
+// - Pencet "Unduh / perbarui data game" di Tentang, atau "Unduh Semua Lagu (Offline)" di Pengaturan > Musik.
+// - Kalau ganti link lagu di Pengaturan, cache lama dianggap nggak valid, lagu akan diunduh ulang.
+// - Kalau buka lewat file:// (buka file langsung dari HP), fetch kadang di-block browser. Itu normal,
+//   lagu tetap jalan streaming dari file lokal. Yang full offline beneran kerasa pas main lewat GitHub Pages (https).
+window.VN_MUSIC_BLOB={};
+let VN_MUSIC_DB=null;
+function VN_MUSIC_DB_OPEN(){
+  return new Promise(res=>{
+    if(VN_MUSIC_DB){res(VN_MUSIC_DB);return;}
+    try{
+      const r=indexedDB.open("vn-music-cache",1);
+      r.onupgradeneeded=()=>{try{r.result.createObjectStore("files",{keyPath:"key"});}catch(e){}};
+      r.onsuccess=()=>{VN_MUSIC_DB=r.result;res(VN_MUSIC_DB);};
+      r.onerror=r.onblocked=()=>res(null);
+    }catch(e){res(null);}
+  });
+}
+window.VN_MUSIC_CACHE_PUT=(key,url,blob)=>{
+  return new Promise(async (res)=>{
+    const db=await VN_MUSIC_DB_OPEN(); if(!db){res(false);return;}
+    try{
+      const tx=db.transaction("files","readwrite");
+      tx.objectStore("files").put({key:key,url:url,blob:blob,size:blob.size||0});
+      tx.oncomplete=()=>{
+        try{if(window.VN_MUSIC_BLOB[key]&&window.VN_MUSIC_BLOB[key].blobUrl)URL.revokeObjectURL(window.VN_MUSIC_BLOB[key].blobUrl);}catch(e){}
+        try{window.VN_MUSIC_BLOB[key]={url:url,blobUrl:URL.createObjectURL(blob),size:blob.size||0};}catch(e){}
+        res(true);
+      };
+      tx.onerror=tx.onabort=()=>res(false);
+    }catch(e){res(false);}
+  });
+};
+window.VN_MUSIC_CACHE_CLEAR=async ()=>{
+  const db=await VN_MUSIC_DB_OPEN(); if(!db)return;
+  return new Promise(res=>{
+    try{
+      const tx=db.transaction("files","readwrite");
+      tx.objectStore("files").clear();
+      tx.oncomplete=()=>{
+        Object.keys(window.VN_MUSIC_BLOB).forEach(k=>{try{URL.revokeObjectURL(window.VN_MUSIC_BLOB[k].blobUrl);}catch(e){}});
+        window.VN_MUSIC_BLOB={};
+        window.VN_MUSIC_UPDATE_STAT();
+        res(true);
+      };
+      tx.onerror=()=>res(false);
+    }catch(e){res(false);}
+  });
+};
+window.VN_MUSIC_CACHE_READY=VN_MUSIC_DB_OPEN().then(db=>{
+  if(!db)return;
+  return new Promise(res=>{
+    try{
+      const q=db.transaction("files").objectStore("files").getAll();
+      q.onsuccess=()=>{
+        (q.result||[]).forEach(row=>{
+          try{window.VN_MUSIC_BLOB[row.key]={url:row.url,blobUrl:URL.createObjectURL(row.blob),size:row.size||row.blob.size||0};}catch(e){}
+        });
+        window.VN_MUSIC_UPDATE_STAT();
+        res(true);
+      };
+      q.onerror=()=>res(false);
+    }catch(e){res(false);}
+  });
+}).catch(()=>{});
+window.VN_MUSIC_UPDATE_STAT=()=>{
+  const keys=VN_MUSIC_KEYS;
+  let have=0,totalSize=0;
+  keys.forEach(k=>{
+    const c=window.VN_MUSIC_BLOB[k];
+    const curUrl=window.VN_MUSIC_URL?window.VN_MUSIC_URL(k):"";
+    if(c&&c.url===curUrl){have++;totalSize+=c.size||0;}
+  });
+  const mb=(totalSize/1048576).toFixed(1);
+  const txt=have?("Lagu tersimpan di perangkat: "+have+" dari "+keys.length+" lagu ("+mb+" MB) - bisa offline."):("Lagu belum tersimpan offline. Pencet Unduh Semua Lagu biar bisa offline.");
+  const el=document.getElementById("aStatMusic"); if(el)el.textContent=txt;
+  return {have:have,total:keys.length,size:totalSize};
+};
+window.VN_MUSIC_PRELOAD_ALL=async (useModal)=>{
+  const keys=VN_MUSIC_KEYS;
+  let done=0,fails=[];
+  const total=keys.length;
+  const dl=document.getElementById("dl"),txt=document.getElementById("dlTxt"),fill=document.getElementById("dlFill"),note=document.getElementById("dlNote"),btn=document.getElementById("dlSkip");
+  const statusEl=document.getElementById("musStatus");
+  let stop=false;
+  const upd=(msg)=>{
+    if(useModal&&dl&&txt){txt.textContent=msg; if(fill)fill.style.width=(100*done/total)+"%";}
+    if(statusEl)statusEl.textContent=msg;
+  };
+  if(useModal&&dl){
+    if(note)note.textContent="";
+    if(btn)btn.textContent="Lewati";
+    if(fill)fill.style.width="0%";
+    dl.classList.add("on");
+    let release; const closed=new Promise(r=>release=r);
+    if(btn)btn.onclick=()=>{stop=true;dl.classList.remove("on");release();};
+    // Tunggu 300ms biar modal keliatan dulu
+    await new Promise(r=>setTimeout(r,300));
+    if(stop)return false;
+    // Lanjut di bawah, closed dipakai di akhir
+    window.VN_MUSIC_PRELOAD_CLOSED=closed;
+    window.VN_MUSIC_PRELOAD_RELEASE=release;
+  }
+  for(let i=0;i<keys.length;i++){
+    if(stop)break;
+    const k=keys[i];
+    const url=window.VN_MUSIC_URL(k);
+    upd("Mengunduh lagu "+(done+1)+" / "+total+" - "+k+"...");
+    // Kalau cache udah sama persis, skip
+    const cached=window.VN_MUSIC_BLOB[k];
+    if(cached&&cached.url===url){done++;upd("Mengunduh lagu "+done+" / "+total+" - "+k+" (udah kesimpen, skip)...");continue;}
+    try{
+      const r=await fetch(url,{mode:"cors"});
+      if(!r.ok)throw 0;
+      const b=await r.blob();
+      if(!b.size)throw 0;
+      const ok=await window.VN_MUSIC_CACHE_PUT(k,url,b);
+      if(!ok)throw 0;
+    }catch(e){fails.push(k);}
+    done++;
+  }
+  window.VN_MUSIC_UPDATE_STAT();
+  try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist();}catch(e){}
+  if(useModal&&dl){
+    if(stop)return false;
+    if(fails.length){
+      if(txt)txt.textContent="Lagu selesai sebagian: "+(total-fails.length)+" dari "+total+" berhasil";
+      if(note)note.textContent="Yang gagal: "+fails.join(", ")+". Mungkin link / file belum ada, atau server nggak ngizinin download otomatis (CORS). Game tetap jalan streaming. Coba cek nama file di folder music/ atau link di Pengaturan > Musik.";
+      if(btn)btn.textContent="Lanjut";
+      if(window.VN_MUSIC_PRELOAD_CLOSED)await window.VN_MUSIC_PRELOAD_CLOSED;
+    }else{
+      if(txt)txt.textContent="Selesai! Semua lagu tersimpan, bisa offline.";
+      if(fill)fill.style.width="100%";
+      await new Promise(r=>setTimeout(r,700));
+      dl.classList.remove("on");
+    }
+  }else{
+    if(statusEl)statusEl.textContent=fails.length?("Selesai sebagian: "+(total-fails.length)+" dari "+total+" berhasil. Gagal: "+fails.join(", ")) : ("Selesai! Semua "+total+" lagu tersimpan, bisa offline.");
+  }
+  return fails.length===0;
+};
+// Override VN_MUSIC_PLAY v0.3: pakai cache kalau ada, kalau belum ada streaming + simpen di background
+window.VN_MUSIC_PLAY=async (key)=>{
+  const audio=document.getElementById("bgm"); if(!audio)return;
+  if(!window.VN_MUSIC_STATE.on){try{audio.pause();}catch(e){} return;}
+  const url=window.VN_MUSIC_URL(key); if(!url)return;
+  if(audio.dataset.curKey===key&&!audio.paused)return;
+  try{audio.volume=window.VN_MUSIC_STATE.vol||0.7;}catch(e){}
+  try{await window.VN_MUSIC_CACHE_READY;}catch(e){}
+  const cached=window.VN_MUSIC_BLOB[key];
+  if(cached&&cached.url===url&&cached.blobUrl){
+    try{
+      if(audio.dataset.curKey!==key||audio.src!==cached.blobUrl){audio.src=cached.blobUrl;audio.dataset.curKey=key;}
+      const p=audio.play(); if(p&&p.catch)p.catch(()=>{});
+    }catch(e){}
+    window.VN_MUSIC_UPDATE_BTNS();
+    return;
+  }
+  try{
+    if(audio.dataset.curKey!==key||!audio.src||audio.src.indexOf(url)===-1){audio.src=url;audio.dataset.curKey=key;}
+    const p=audio.play(); if(p&&p.catch)p.catch(()=>{});
+  }catch(e){}
+  window.VN_MUSIC_UPDATE_BTNS();
+  // Background: simpen buat offline berikutnya, jangan ganggu lagu yang lagi jalan
+  try{
+    if(window.VN_MUSIC_BLOB[key]&&window.VN_MUSIC_BLOB[key].url===url)return;
+    const r=await fetch(url,{mode:"cors"});
+    if(!r.ok)return;
+    const b=await r.blob();
+    if(!b.size)return;
+    await window.VN_MUSIC_CACHE_PUT(key,url,b);
+    window.VN_MUSIC_UPDATE_STAT();
+  }catch(e){}
+};
+try{
+  const _dlAll=document.getElementById("musDownloadAll"); if(_dlAll)_dlAll.onclick=()=>window.VN_MUSIC_PRELOAD_ALL(true);
+  const _clr=document.getElementById("musClearCache"); if(_clr)_clr.onclick=async ()=>{if(!confirm("Hapus semua lagu yang tersimpan offline? Lagu tetap bisa streaming, tapi harus download ulang buat offline."))return; await window.VN_MUSIC_CACHE_CLEAR(); const s=document.getElementById("musStatus"); if(s)s.textContent="Cache lagu dihapus.";};
+  const _mAbout=document.getElementById("mAbout"); if(_mAbout)_mAbout.addEventListener("click",()=>{setTimeout(()=>window.VN_MUSIC_UPDATE_STAT(),100);});
+  // Kalau user ganti link lagu, cache lama otomatis dianggap beda URL, jadi akan diunduh ulang pas diputer
+  window.VN_MUSIC_UPDATE_STAT();
+}catch(e){}
+
 const MAX_HIST=24; // jumlah pesan terakhir yang dikirim ke AI (12 bolak-balik)
 function trimHist(){const m=hist.slice(-MAX_HIST);while(m.length&&m[0].role!=="user")m.shift();return m}
 async function ask(){
@@ -1157,7 +1347,7 @@ async function opt(force){await window.VN_READY;if(!db||!/^https?:$/.test(locati
   for(const pr of pairs){if(!force&&pr.some(u=>MAP[u]))continue;
     for(const u of pr){try{const r=await fetch(u,{cache:force?"reload":"default"});if(!r.ok)continue;const b=await r.blob();if(!b.size||!/^image\//.test(b.type))continue;if(await putRow(u,b))MAP[u]=URL.createObjectURL(b);break}catch(e){}}}}
 window.VN_ENSURE=()=>ensure(false).then(v=>{opt(false);return v});
-$("aDl").onclick=()=>{$("about").classList.remove("on");ensure(true).then(()=>opt(true))};
+$("aDl").onclick=()=>{$("about").classList.remove("on");ensure(true).then(()=>opt(true)).then(()=>{if(window.VN_MUSIC_PRELOAD_ALL)window.VN_MUSIC_PRELOAD_ALL(true);})};
 $("mAbout").addEventListener("click",()=>{window.VN_READY.then(stat)});
 })();
 
